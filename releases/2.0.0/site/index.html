@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dino CRM 使用手册</title>
+<link rel="alternate" hreflang="en" href="en/index.html">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2733;--ink2:#5b6b7c;--ink3:#8a97a6;--line:#e3e8ee;
+--blue:#2b5ca8;--blue2:#eef3fa;--amber:#b7791f;--amber2:#fdf6e9;--green:#2e7d5b;--radius:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.7}
+.layout{display:flex;min-height:100vh}
+/* 侧栏 */
+.sidebar{width:264px;flex:0 0 264px;background:var(--card);border-right:1px solid var(--line);
+position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px 30px}
+.brand{display:flex;align-items:baseline;gap:8px;padding:2px 8px 12px}
+.brand b{font-size:16.5px}.brand span{font-size:11.5px;color:var(--ink3)}
+.langbar{padding:0 8px 12px}
+.langbar a{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:99px;
+border:1px solid var(--line);color:var(--ink2);text-decoration:none}
+.langbar a:hover{border-color:var(--blue);color:var(--blue)}
+.versionbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+padding:0 8px 12px;font-size:11.5px;color:var(--ink3)}
+.versionbar .ver{background:var(--blue2);color:var(--blue);padding:2px 8px;border-radius:99px;
+font-family:ui-monospace,Menlo,monospace}
+.versionbar a{color:var(--blue);text-decoration:none}
+.versionbar a:hover{text-decoration:underline}
+.mobile-nav-toggle{display:none;width:100%;margin:0 0 10px;padding:9px 12px;border:1px solid var(--line);
+border-radius:8px;background:#fff;color:var(--ink2);font:inherit;text-align:left;cursor:pointer}
+.rolebar{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;
+color:var(--ink2);cursor:pointer;user-select:none}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.searchbox{margin:0 8px 16px}
+.searchbox input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none}
+.searchbox input:focus{border-color:var(--blue)}
+.navgroup{margin-bottom:14px}
+.navgroup h4{font-size:11.5px;color:var(--ink3);letter-spacing:.08em;padding:0 8px 6px;font-weight:600}
+.navitem{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--ink2);
+font-size:13px;text-decoration:none;line-height:1.4}
+.navitem:hover{background:var(--blue2)}
+.navitem .nid{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--blue);
+background:var(--blue2);padding:1px 6px;border-radius:4px;flex:0 0 auto}
+.navitem .t{flex:1}
+.navitem.hidden{display:none}
+.navgroup.hidden{display:none}
+/* 主区 */
+.main{flex:1;min-width:0;padding:26px 34px 80px;max-width:920px}
+.hero{margin-bottom:8px}
+.hero h1{font-size:22px;margin-bottom:6px}
+.hero p{color:var(--ink2);font-size:13.5px}
+.stats{display:flex;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 16px}
+.stat b{font-size:19px;display:block}.stat span{font-size:11.5px;color:var(--ink3)}
+.quickgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 24px}
+.quickcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+padding:14px 16px;text-decoration:none;color:var(--ink);transition:.16s ease}
+.quickcard:hover{border-color:#b9cbe5;box-shadow:0 4px 14px rgba(37,65,99,.08);transform:translateY(-1px)}
+.quickcard strong{display:block;font-size:14px;margin-bottom:5px}
+.quickcard span{font-size:12px;color:var(--ink2)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;
+margin:18px 0;scroll-margin-top:20px}
+article.hidden{display:none}
+.arthead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.arthead .nid{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--blue);
+background:var(--blue2);padding:2px 8px;border-radius:5px}
+.arthead h2{font-size:18px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.badge{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--blue2);color:var(--blue)}
+.badge.adm{background:var(--amber2);color:var(--amber)}
+.artsum{color:var(--ink2);font-size:13.5px;margin-bottom:12px}
+.updated{font-size:11.5px;color:var(--ink3);text-align:right;margin-top:14px}
+article h3{font-size:14.5px;margin:20px 0 8px;padding-left:10px;border-left:3px solid var(--blue)}
+article h4{font-size:13.5px;margin:14px 0 6px;color:var(--ink2)}
+article ol,article ul{padding-left:22px;margin:8px 0}
+article li{margin:4px 0}
+article table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+article th,article td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+article th{background:#f4f7fa;font-weight:600}
+article blockquote.note{background:var(--amber2);border-left:3px solid var(--amber);
+padding:9px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px;color:#6b5518}
+article code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#f1f5f8;
+padding:1px 5px;border-radius:4px;color:#2c5480}
+article img{max-width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+article a{color:var(--blue)}
+.empty-tip{display:none;color:var(--ink3);font-size:13px;padding:30px;text-align:center}
+/* 打印 */
+@media print{
+.sidebar{display:none}.main{padding:0;max-width:none}
+article{border:none;page-break-inside:avoid;margin:14px 0}
+body{background:#fff}
+}
+@media (max-width:900px){
+.layout{display:block}
+.sidebar{width:auto;position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+.mobile-nav-toggle{display:block}
+.navbody{display:none}.navbody.open{display:block}
+.main{padding:18px 16px 60px;max-width:none}
+}
+</style>
+</head>
+<body data-all="全部">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><b>Dino CRM 手册</b><span>内部文档</span></div>
+    <div class="langbar"><a href="en/index.html" title="Read in English">EN</a></div>
+    <div class="versionbar"><span class="ver" title="当前使用手册版本: 2026-12 全量刷新">2.0.0</span><a href="../index.html">历史版本</a></div>
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-controls="nav-body" aria-expanded="false">
+      浏览目录
+    </button>
+    <div class="navbody" id="nav-body">
+      <div class="rolebar"><span class="chip on" data-role="全部">全部</span><span class="chip" data-role="销售专员">销售专员</span><span class="chip" data-role="销售组长">销售组长</span><span class="chip" data-role="管理员">管理员</span><span class="chip" data-role="超级管理员">超级管理员</span></div>
+      <div class="searchbox"><input id="q" type="search" placeholder="搜索任务、功能或问题…"></div>
+      <div class="navgroup" data-module="开始使用"><h4>开始使用</h4><a class="navitem" data-target="G-00" href="#G-00"><span class="nid">G-00</span><span class="t">快速开始：登录、角色与常用任务</span></a></div><div class="navgroup" data-module="管理看板"><h4>管理看板</h4><a class="navitem" data-target="D-01" href="#D-01"><span class="nid">D-01</span><span class="t">查看管理看板与转化明细</span></a></div><div class="navgroup" data-module="销售管理"><h4>销售管理</h4><a class="navitem" data-target="A-04" href="#A-04"><span class="nid">A-04</span><span class="t">外呼准备、线路与坐席排障</span></a><a class="navitem" data-target="S-00" href="#S-00"><span class="nid">S-00</span><span class="t">使用销售中心与快捷工作队列</span></a><a class="navitem" data-target="S-01" href="#S-01"><span class="nid">S-01</span><span class="t">如何领取一条新线索</span></a><a class="navitem" data-target="S-02" href="#S-02"><span class="nid">S-02</span><span class="t">如何外呼并留下通话小结</span></a><a class="navitem" data-target="S-03" href="#S-03"><span class="nid">S-03</span><span class="t">更新跟进并推动下一步动作</span></a><a class="navitem" data-target="S-04" href="#S-04"><span class="nid">S-04</span><span class="t">如何转分配或退回公海</span></a><a class="navitem" data-target="S-05" href="#S-05"><span class="nid">S-05</span><span class="t">如何查看通话记录与录音</span></a><a class="navitem" data-target="S-06" href="#S-06"><span class="nid">S-06</span><span class="t">查看团队监控与首次承接产出</span></a><a class="navitem" data-target="S-07" href="#S-07"><span class="nid">S-07</span><span class="t">查看 CC 活跃度与风险分层</span></a><a class="navitem" data-target="S-08" href="#S-08"><span class="nid">S-08</span><span class="t">配置月度 GMV 目标与休假</span></a></div><div class="navgroup" data-module="营销中心"><h4>营销中心</h4><a class="navitem" data-target="M-00" href="#M-00"><span class="nid">M-00</span><span class="t">营销中心配置总览</span></a><a class="navitem" data-target="M-01" href="#M-01"><span class="nid">M-01</span><span class="t">新增与维护渠道</span></a><a class="navitem" data-target="M-02" href="#M-02"><span class="nid">M-02</span><span class="t">查询可售 SKU</span></a><a class="navitem" data-target="M-03" href="#M-03"><span class="nid">M-03</span><span class="t">配置渠道 SKU 关联与价格规则</span></a><a class="navitem" data-target="M-04" href="#M-04"><span class="nid">M-04</span><span class="t">创建落地页与获取投放链接</span></a><a class="navitem" data-target="M-05" href="#M-05"><span class="nid">M-05</span><span class="t">配置落地页皮肤</span></a><a class="navitem" data-target="M-06" href="#M-06"><span class="nid">M-06</span><span class="t">创建与维护短链</span></a><a class="navitem" data-target="M-07" href="#M-07"><span class="nid">M-07</span><span class="t">创建专属支付链接</span></a><a class="navitem" data-target="M-08" href="#M-08"><span class="nid">M-08</span><span class="t">创建与维护通用支付链接</span></a><a class="navitem" data-target="M-09" href="#M-09"><span class="nid">M-09</span><span class="t">配置支付确认页账号提示</span></a><a class="navitem" data-target="M-10" href="#M-10"><span class="nid">M-10</span><span class="t">维护拉新关系与奖励结果</span></a><a class="navitem" data-target="M-11" href="#M-11"><span class="nid">M-11</span><span class="t">登记与审核社媒推荐</span></a></div><div class="navgroup" data-module="用户与订单"><h4>用户与订单</h4><a class="navitem" data-target="O-01" href="#O-01"><span class="nid">O-01</span><span class="t">查询订单、核对支付与导出</span></a><a class="navitem" data-target="O-02" href="#O-02"><span class="nid">O-02</span><span class="t">使用支付监控定位支付异常</span></a><a class="navitem" data-target="U-00" href="#U-00"><span class="nid">U-00</span><span class="t">用户与订单管理总览</span></a><a class="navitem" data-target="U-01" href="#U-01"><span class="nid">U-01</span><span class="t">查找用户、领取线索与处理用户问题</span></a></div><div class="navgroup" data-module="系统管理"><h4>系统管理</h4><a class="navitem" data-target="A-01" href="#A-01"><span class="nid">A-01</span><span class="t">配置组织架构、角色与权限</span></a><a class="navitem" data-target="A-02" href="#A-02"><span class="nid">A-02</span><span class="t">配置线索分配、回收与冻结</span></a><a class="navitem" data-target="A-03" href="#A-03"><span class="nid">A-03</span><span class="t">理解权限、数据范围与敏感操作</span></a><a class="navitem" data-target="A-05" href="#A-05"><span class="nid">A-05</span><span class="t">查询系统配置操作日志</span></a><a class="navitem" data-target="A-06" href="#A-06"><span class="nid">A-06</span><span class="t">管理成员账号、组织与角色</span></a><a class="navitem" data-target="A-07" href="#A-07"><span class="nid">A-07</span><span class="t">管理号码池与接通率</span></a></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="hero">
+      <h1>Dino CRM 使用手册</h1>
+      <p>按任务和角色查找操作说明：一线伙伴跟着步骤做即可，管理员与超管的配置篇请切换角色筛选查看。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>34</b><span>篇指南</span></div>
+      <div class="stat"><b>6</b><span>个模块</span></div>
+      <div class="stat"><b>2.0.0</b><span>当前版本</span></div>
+    </div>
+    <div class="quickgrid"><a class="quickcard" data-quick-module="开始使用" href="#G-00"><strong>开始使用</strong><span>1 篇指南</span></a><a class="quickcard" data-quick-module="管理看板" href="#D-01"><strong>管理看板</strong><span>1 篇指南</span></a><a class="quickcard" data-quick-module="销售管理" href="#A-04"><strong>销售管理</strong><span>10 篇指南</span></a><a class="quickcard" data-quick-module="营销中心" href="#M-00"><strong>营销中心</strong><span>12 篇指南</span></a><a class="quickcard" data-quick-module="用户与订单" href="#O-01"><strong>用户与订单</strong><span>4 篇指南</span></a><a class="quickcard" data-quick-module="系统管理" href="#A-01"><strong>系统管理</strong><span>6 篇指南</span></a></div>
+    <p class="empty-tip" id="empty-tip">当前筛选没有匹配的手册，换个角色或关键词试试。</p>
+    <article id="G-00" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="开始使用"><div class="arthead"><span class="nid">G-00</span><h2>快速开始：登录、角色与常用任务</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">登录 CRM，确认角色与业务线范围，并按工作任务找到对应的使用手册。</p><h3>登录 CRM</h3>
+<ol><li>打开 CRM 后台。</li><li>使用 <code>@dinoai.ai</code> 企业邮箱登录，并完成邮件验证码校验。</li><li>登录后先确认右上角账号、语言和左侧可见菜单。</li><li>菜单和数据只显示账号角色及授权业务线允许的范围。</li></ol>
+<h3>当前模块</h3>
+<table><thead><tr><th>模块</th><th>主要页面</th></tr></thead><tbody><tr><td>管理看板</td><td>转化总览、销售跟进、支付结果、转化明细</td></tr><tr><td>用户管理</td><td>用户中心、线索领取、用户资料与会员操作</td></tr><tr><td>订单管理</td><td>订单中心、支付监控</td></tr><tr><td>销售管理</td><td>销售中心、团队监控、CC 活跃度看板、GMV目标与休假</td></tr><tr><td>营销中心</td><td>渠道、SKU、价格方案、落地页、皮肤、短链、支付链接、拉新关系、社媒推荐</td></tr><tr><td>系统管理</td><td>组织架构、成员账号、角色权限、操作日志、号码池</td></tr></tbody></table>
+<h3>按工作选择阅读路径</h3>
+<table><thead><tr><th>你的任务</th><th>建议阅读</th></tr></thead><tbody><tr><td>领取、外呼、写跟进和回公海</td><td>S-00 → S-01 → S-02 → S-03 → S-04 → S-05</td></tr><tr><td>查看团队承接与首同产出</td><td>S-06 → D-01</td></tr><tr><td>识别活跃度或连续未成交风险</td><td>S-07</td></tr><tr><td>配置月度 GMV 目标和休假</td><td>S-08</td></tr><tr><td>配置投放渠道、价格、落地页和皮肤</td><td>M-00 → M-01 → M-02 → M-03 → M-04 → M-05</td></tr><tr><td>配置短链、支付链接和账号提示</td><td>M-06 → M-07 → M-08 → M-09</td></tr><tr><td>拉新、社媒推荐与奖励归因</td><td>M-10 → M-11</td></tr><tr><td>排查用户、订单或支付失败</td><td>U-00 → U-01 → O-01 → O-02</td></tr><tr><td>配置权限、分配规则、成员和号码池</td><td>A-01 → A-02 → A-06 → A-05 → A-07</td></tr></tbody></table>
+<h3>进入页面后先确认</h3>
+<ul><li><strong>看不到菜单</strong>：检查角色是否包含该模块。</li><li><strong>能看到菜单但列表为空</strong>：检查业务线、组织范围、页面筛选和是否已点击“查询”。</li><li><strong>按钮不可见</strong>：通常是账号没有对应动作、数据范围或导出权限。</li><li><strong>用户可见但手机号或导出不可用</strong>：这些能力需要单独授权。</li><li><strong>复制页面链接给他人</strong>：对方仍只能看到自己权限内的数据，不能绕过权限。</li></ul>
+<h3>敏感操作</h3>
+<p>手机号、验证码、订单明细、录音、用户导出和批量动作属于敏感数据或高风险操作。操作前确认用户、业务原因和授权范围，不在群聊或截图中传播完整信息。</p>
+<h3>使用这份手册</h3>
+<ul><li>顶部角色筛选可隐藏不适用章节。</li><li>搜索框可搜索功能名、字段名和问题。</li><li>侧栏可切换中英文，并查看历史版本。</li></ul><p class="updated">最后更新 2026-12-23</p></article><article id="D-01" data-roles="销售组长|管理员|超级管理员" data-module="管理看板"><div class="arthead"><span class="nid">D-01</span><h2>查看管理看板与转化明细</h2></div><div class="badges"><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">按业务线、当前 CC 和注册日期查看六环转化、五项跟进转化、支付结果和可下钻明细。</p><h3>页面与筛选</h3>
+<p>入口：<strong>管理看板</strong>。</p>
+<p>顶部有三个页签：</p>
+<table><thead><tr><th>页签</th><th>内容</th></tr></thead><tbody><tr><td>转化总览</td><td>注册批次六环、跟进转化和转化明细</td></tr><tr><td>销售跟进</td><td>外呼、预约与跟进情况</td></tr><tr><td>支付结果</td><td>支付人数、收入与 AOV</td></tr></tbody></table>
+<p>默认筛选顺序为：<strong>业务线 → 当前 CC → 注册日期</strong>。注册日期用于锁定同一批线索，批次之后发生的结果统计至当前。页面右上角显示业务线时区和 <strong>统计口径</strong>。</p>
+<h3>转化总览</h3>
+<p>六环依次为：<strong>线索数（含已付费）→ 外呼人数 → 接通人数 → 预约人数 → 体验课完成人数 → 已支付人数</strong>。同一注册批次可跳过部分环节，人数不要求逐级递减；体验课完成来自课程记录，与销售预约出席分别统计。</p>
+<p><code>线索 → 付费转化率（L2S）= 已支付人数 ÷ 线索数</code>。</p>
+<p>跟进转化区展示五项指标：</p>
+<table><thead><tr><th>指标</th><th>计算方式</th></tr></thead><tbody><tr><td>线索接通率</td><td>已接通人数 ÷ 线索数</td></tr><tr><td>线索预约率</td><td>预约人数 ÷ 线索数</td></tr><tr><td>线索体验课完成率</td><td>体验课完成人数 ÷ 线索数</td></tr><tr><td>接通付费转化率</td><td>既接通又付费的人数 ÷ 接通人数</td></tr><tr><td>预约付费转化率</td><td>既预约又付费的人数 ÷ 预约人数</td></tr></tbody></table>
+<p>每个指标卡及表头旁都有 <strong>指标口径</strong> 入口，可查看分子、分母、时间字段、去重和零值规则。</p>
+<h3>转化明细</h3>
+<p>在 <strong>转化明细</strong> 中选择：</p>
+<ol><li><strong>先按</strong>：注册日期、当前 CC 或投放。</li><li><strong>再按</strong>：不再细分、当前 CC 或投放。</li><li>点击指标表头右侧排序按钮，按当前列升序或降序查看。</li><li>点击 <strong>下载明细</strong> 导出当前条件下各层明细。</li></ol>
+<p>明细同时展示各环节人数、L2S、按币种分列的实付金额和 AOV。金额代表该批线索截至当前的有效已支付订单，不代表注册当天收入。</p>
+<h3>口径与异常</h3>
+<ul><li>各环节按用户去重，百分比保留一位小数。</li><li>分母为 0 时显示“—”，不会显示成 0%。</li><li>金额按业务线本地货币展示，不同币种不合并。</li><li>页面显示最近一次数据更新时间；指标加载失败时先确认筛选和权限再重试。</li></ul>
+<h3>截图</h3>
+<p><img src="images/D-01-dashboard.png" alt="管理看板转化总览" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="A-04" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="销售管理"><div class="arthead"><span class="nid">A-04</span><h2>外呼准备、线路与坐席排障</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">发起外呼前确认坐席、业务线、号码池和网络状态，并按现象快速排查。</p><h3>外呼前确认</h3>
+<ol><li>账号已启用并按业务线配置岗位。</li><li>账号已绑定可用外呼坐席。</li><li>线索或目标用户有可拨打号码。</li><li>业务线的供应商、线路和号码池状态正常。</li><li>电话条已登录；需要时使用网页模式。</li><li>浏览器网络稳定。</li><li>从 CRM 行内 <strong>拨号</strong> 发起外呼，不手工录入号码。</li></ol>
+<p>号码、供应商、线路和业务线的维护见 A-07。</p>
+<h3>常见问题</h3>
+<table><thead><tr><th>现象</th><th>优先检查</th><th>处理</th></tr></thead><tbody><tr><td>没有拨号按钮</td><td>账号岗位、外呼绑定、线索号码和权限</td><td>由系统管理员核对绑定与角色</td></tr><tr><td>电话条离线</td><td>登录状态、坐席状态、模式</td><td>重新登录并选择正确模式</td></tr><tr><td>无法调起呼叫面板</td><td>网络、浏览器、线路</td><td>切换稳定网络并记录时间、业务线</td></tr><tr><td>能拨号但接通率异常</td><td>线路、外显号码、号码近期接通率</td><td>在号码池对比后反馈线路负责人</td></tr><tr><td>挂断后录音同步中</td><td>第三方录音同步延迟</td><td>稍后刷新；持续失败时记录通话时间和服务商</td></tr><tr><td>无法选择号码或线路异常</td><td>号码是否启用及归属业务线</td><td>查看 A-07 中号码状态和线路</td></tr></tbody></table>
+<h3>通话结束后</h3>
+<ol><li>返回 CRM 补全跟进和小结。</li><li>在“通话记录”确认结果、时长、录音和文字稿。</li><li>修正客户阶段和下一次提醒。</li></ol>
+<h3>反馈问题时提供</h3>
+<ul><li>业务线、账号、时间、用户 ID 和起呼时间。</li><li>页面现象、错误提示、供应商或线路。</li><li>是否接通，以及录音/文字稿状态。</li></ul>
+<p>不要发送完整手机号、凭证或录音外链。</p>
+<h3>相关页面</h3>
+<ul><li>销售外呼：S-02</li><li>通话记录：S-05</li><li>成员账号与外呼绑定：A-06</li><li>号码池：A-07</li></ul><p class="updated">最后更新 2026-12-23</p></article><article id="S-00" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="销售管理"><div class="arthead"><span class="nid">S-00</span><h2>使用销售中心与快捷工作队列</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">在销售中心查看今日工作进度，管理公海、我的跟进、已付费和通话记录，并使用快捷筛选与更多操作。</p><h3>页面结构</h3>
+<p>入口：<strong>销售管理 → 销售中心</strong>。</p>
+<p>默认打开公海；页面包含四个页签：</p>
+<table><thead><tr><th>页签</th><th>内容</th><th>常用操作</th></tr></thead><tbody><tr><td>公海</td><td>待领取线索</td><td>领取、导入、批量分配</td></tr><tr><td>我的跟进</td><td>当前归属本人的线索</td><td>拨号、写跟进、改派、退回、冻结</td></tr><tr><td>已付费</td><td>已支付用户</td><td>拨号、续费跟进、专属支付链接</td></tr><tr><td>通话记录</td><td>外呼记录、录音和文字稿</td><td>回放、下载、核对跟进</td></tr></tbody></table>
+<p>右上角 <strong>预约日历</strong> 可按销售查看当日预约与会话安排；有权限的销售组长还可进入团队监控、CC 活跃度和 GMV目标与休假。</p>
+<p>页面顶部显示今日工作进度：分配、拨打率、接通率、约课率、通时、成交、GMV。点击问号可查看各指标口径。</p>
+<h3>我的跟进：先选优先级</h3>
+<p>“我的跟进”顶部提供快捷筛选：</p>
+<table><thead><tr><th>快捷筛选</th><th>含义</th></tr></thead><tbody><tr><td>全部</td><td>本人当前全部有效线索</td></tr><tr><td>体验课已完课 · 待付费</td><td>已完成体验课、尚未形成有效付费</td></tr><tr><td>体验课未完成 · 待跟进</td><td>已预约但尚未完成体验课</td></tr><tr><td>今日预约 · 待到课</td><td>今天有预约、等待到课</td></tr><tr><td>预约未到课 · 待改期</td><td>已到预约时间但未到课，需要改期或继续跟进</td></tr><tr><td>今日新注册高意向 · 待接通</td><td>今天首次注册或首次归属本人、尚未接通</td></tr><tr><td>已接通 · 未预约</td><td>已经接通但尚未形成预约</td></tr><tr><td>历史未联系线索 · 待接通</td><td>历史注册且尚未完成首次触达</td></tr></tbody></table>
+<p>点击一个快捷筛选后，再做搜索或补充筛选；点击 <strong>刷新快捷筛选</strong> 可重新读取数量。</p>
+<h3>搜索、筛选与导入</h3>
+<p>基础筛选依次为：搜索手机号/用户 ID/姓名、用户状态、跟进阶段、注册时间、时间区间。点击 <strong>高级筛选</strong> 可展开组织架构、购买意向、首跟 CC、当前 CC、广告渠道/活动/广告组/广告、渠道、预约、外呼次数和冻结状态等条件。</p>
+<p>操作区包含：<strong>查询、导入、导出、分配与掉库设置、重置</strong>。选中线索后可使用 <strong>批量分配</strong>、<strong>批量退回公海</strong>。</p>
+<p>导入线索时，模板可按 <code>Phone Number</code>、<code>Phone Country Code</code>、<code>Channel Code</code>、<code>FOLLOW Remark</code> 和可选的 <code>CC Email</code> 填写。<code>CC Email</code> 唯一命中本业务线有效 CC 时直接分配；未命中或为空时继续按现有规则分配。重复手机号会跳过。</p>
+<h3>列表与自定义列</h3>
+<p>列表默认突出用户 ID、学生姓名、购买意向、用户状态、用户咨询预约、预约时间、当前跟进阶段、预约外呼、销售预约时间、冻结状态、冻结时间、释放时间和操作。</p>
+<p>点击 <strong>自定义列</strong> 可按需要显示其他可配置字段。字段变化不会改变数据，只改变当前账号看到的列。</p>
+<h3>行内操作</h3>
+<ul><li>点击 <strong>拨号</strong> 发起外呼；号码、坐席和线路由当前账号及业务线决定。</li><li>点击 <strong>更多</strong> 可使用当前状态允许的操作：修改试听课等级、更新跟进、重新分配线索、添加会员时长、维护拉新关系、登记社媒推荐、新建好友推荐、创建专属支付链接、退回公海等。</li><li>我的跟进包含冻结能力时，更多菜单可出现冻结或释放线索；具体可用项由权限和线索状态决定。</li></ul>
+<h3>注意</h3>
+<ul><li>保存后的跟进、分配、转派、退回和冻结结果以刷新后的列表为准。</li><li>公海领取是业务线公共池的领取；已归属他人的线索不能重复领取。</li><li>休假、停用和分配设置会影响新线索能否分配，但不会自动转派已有客户。</li><li>手机号、录音和导出数据属于敏感信息。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-00-myfollow.png" alt="销售中心快捷筛选" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="S-01" data-roles="销售专员|销售组长" data-module="销售管理"><div class="arthead"><span class="nid">S-01</span><h2>如何领取一条新线索</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span></div><p class="artsum">从销售中心「公海」页签领取待跟进线索。</p><h3>操作步骤</h3>
+<ol><li>入口：销售管理 → 销售中心 → <strong>公海</strong> 页签。</li><li>用筛选器缩小范围（业务线、购买意向、年龄段、渠道来源等），或直接搜索手机号 / 用户ID / 姓名。</li><li>点击目标行的 <strong>领取跟进</strong>。</li><li>到「我的跟进」确认该客户已归属自己。</li></ol>
+<h3>线索是怎么进入公海的</h3>
+<ul><li>未命中分配权重的注册用户进入「待领取」（公海）。</li><li>被跟进超 30 天未付费、或被手动退回的线索会回到公海。</li></ul>
+<h3>完成确认</h3>
+<p>「我的跟进」中出现该客户，公海计数相应减少。</p>
+<h3>注意事项</h3>
+<ul><li>不要领取并非自己负责的客户。</li><li>购买意向字段（有意向 / 无意向 / 未填写）可帮你优先跟进高意向线索。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-01-pool.png" alt="公海页签" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="S-02" data-roles="销售专员|销售组长" data-module="销售管理"><div class="arthead"><span class="nid">S-02</span><h2>如何外呼并留下通话小结</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span></div><p class="artsum">在销售中心点击「拨号」发起外呼，挂断后补全通话小结并保存；首次使用需完成电话条设置。</p><h3>操作步骤</h3>
+<ol><li>入口：销售管理 → 销售中心 → <strong>我的跟进</strong>（或已付费）页签。</li><li>核对客户信息后，点击该行的 <strong>拨号</strong> 发起外呼。</li><li>通话结束后，补全通话小结和购买意向并保存。</li><li>到「通话记录」核对。</li></ol>
+<h3>系统行为（页面原文）</h3>
+<blockquote class="note">外呼系统与 CRM 轻量集成：坐席点击号码发起外呼，挂断后填写通话小结，系统自动归档到客户档案与销售跟进记录。</blockquote>
+<h3>完成确认</h3>
+<p>通话记录与客户时间轴中均能找到本次通话。</p>
+<h3>注意事项</h3>
+<ul><li>通话结果由系统自动记录；<strong>未保存小结不等于已完成记录</strong>。</li><li>系统不支持手动录入手机号，外呼必须通过行内「拨号」发起。</li></ul>
+<h3>首次外呼前设置</h3>
+<blockquote class="note">仅首次登录电话条并发起外呼的销售需要完成一次。</blockquote>
+<ol><li>电话条「登录」，模式选择 <strong>网页</strong>。</li><li>「请选择外显规则」→ <strong>动态外显号码方案匹配</strong>，按当前业务线和线路配置匹配外显号码。</li></ol><p class="updated">最后更新 2026-12-23</p></article><article id="S-03" data-roles="销售专员|销售组长" data-module="销售管理"><div class="arthead"><span class="nid">S-03</span><h2>更新跟进并推动下一步动作</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span></div><p class="artsum">在“我的跟进”中从快捷筛选进入线索，记录反馈、判断和下一步时间，并处理自动跟进提醒。</p><h3>操作步骤</h3>
+<ol><li>进入 <strong>销售管理 → 销售中心 → 我的跟进</strong>。</li><li>先选择一个快捷筛选，例如“今日新注册高意向 · 待接通”或“预约未到课 · 待改期”；也可以用手机号、用户 ID 或姓名搜索。</li><li>点击目标行的 <strong>拨号</strong>、用户 ID 或 <strong>更多 → 更新跟进</strong>。</li><li>根据本次沟通填写客户反馈、购买意向、下一步动作和回访时间。</li><li>保存后刷新列表，确认当前跟进阶段和最新记录已变化。</li></ol>
+<h3>跟进阶段怎么用</h3>
+<p>跟进阶段用于回答“下一步该做什么”，例如待外呼、已接通·待预约、预约未到课、体验课未完成、已出勤、暂不跟进和咨询已完成。选择阶段时以真实业务结果为准，不用阶段代替事实：</p>
+<ul><li>没有接通：如实记录未接通，不要标记为已接通。</li><li>已有预约：记录用户预约时间和销售确认时间。</li><li>已完成体验课：以课程记录或用户咨询预约结果为准。</li><li>暂不跟进：保留原因，后续仍可按线索规则重新激活。</li></ul>
+<h3>自动跟进与通知</h3>
+<p>分配、预约、外呼、课程进入、课程完成、支付链接等事件会生成自动跟进或提醒。通知按未读优先、时间倒序展示；点击通知进入对应线索后，应确认是否需要更新跟进。</p>
+<p>下一步提醒时间用于提示继续触达，不代表已经完成跟进。只有实际沟通、保存跟进或形成新的预约/支付事实后，线索才算阶段推进。</p>
+<h3>更多菜单</h3>
+<p>“更多”菜单按状态和权限显示：修改试听课等级、更新跟进、重新分配线索、添加会员时长、维护拉新关系、登记社媒推荐、新建好友推荐、创建专属支付链接、退回公海；冻结或释放线索按配置和状态出现。</p>
+<h3>完成确认</h3>
+<ul><li>列表中的当前跟进阶段、最近跟进时间、预约时间和下次跟进提醒已更新。</li><li>客户详情时间轴中能看到本次跟进。</li><li>若操作未保存成功，先保留页面内容并按错误提示处理后重试。</li></ul>
+<h3>注意</h3>
+<ul><li>备注要能说明客户现状、阻力和下一步，让接手同事无需重复询问。</li><li>不要用“添加会员时长”代替拉新或社媒奖励；奖励按 M-10、M-11 的自动规则发放。</li><li>没有授权时，重新分配、冻结、退回和高风险字段不会显示。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-00-myfollow.png" alt="我的跟进快捷筛选" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="S-04" data-roles="销售组长|超级管理员" data-module="销售管理"><div class="arthead"><span class="nid">S-04</span><h2>如何转分配或退回公海</h2></div><div class="badges"><span class="badge">销售组长</span><span class="badge adm">超级管理员</span></div><p class="artsum">销售组长可在「我的跟进」通过「更多 → 重新分配线索」交接线索；退回公海需填写原因。</p><h3>操作步骤</h3>
+<ol><li>入口：销售管理 → 销售中心 → <strong>我的跟进</strong> 页签。</li><li><strong>重新分配</strong>：点击 <strong>更多 → 重新分配线索</strong>，选择新销售并确认。</li><li><strong>退回公海</strong>：在更多菜单中选择退回，填写退回原因后确认。</li></ol>
+<h3>完成确认</h3>
+<p>时间轴中有交接或退回记录；被转出的线索从「我的跟进」消失。</p>
+<h3>注意事项</h3>
+<ul><li>退回原因必须写清楚，退回后需再次手动领取。</li><li>组长可查看并重新分配<strong>组内（业务线范围）</strong>全部销售的跟进线索；普通销售没有重新分配权限。</li><li>已付费用户的行内菜单没有退回公海选项。</li><li>超过 30 天未付费的线索会被系统自动回收，无需手动操作。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-00-myfollow.png" alt="我的跟进页签" loading="lazy"></p><p class="updated">最后更新 2026-11-10</p></article><article id="S-05" data-roles="销售专员|销售组长" data-module="销售管理"><div class="arthead"><span class="nid">S-05</span><h2>如何查看通话记录与录音</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span></div><p class="artsum">在销售中心「通话记录」页签按客户或通话结果回看外呼记录，可播放录音、下载文字稿。</p><h3>操作步骤</h3>
+<ol><li>入口：销售管理 → 销售中心 → <strong>通话记录</strong> 页签。</li><li>按用户ID / 姓名 / 登录账号搜索，或按业务线、<strong>通话结果</strong>、外呼坐席邮箱、时间范围筛选。</li><li>核对：起呼时间、用户ID、姓名、手机号、通话结果、时长、录音、文字稿、本次跟进记录。</li><li>已接通的通话可点击 <strong>播放录音</strong>；有文字稿的点击 <strong>下载文字稿</strong>。</li></ol>
+<h3>字段说明</h3>
+<ul><li><strong>通话结果</strong>：已接通 / 无人接听等。</li><li><strong>录音</strong>：显示「播放录音」或「同步中」（刚挂断的通话录音需要同步时间）。</li><li><strong>文字稿</strong>：显示「下载文字稿」或「录音暂不可用」。</li></ul>
+<h3>完成确认</h3>
+<p>能找到目标通话并判断下一步。</p>
+<h3>注意事项</h3>
+<ul><li>刚结束的通话录音可能显示「同步中」，稍后刷新即可。</li><li>普通销售通常仅可查看自己的通话记录。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-05-callrecords.png" alt="通话记录页签" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="S-06" data-roles="销售组长|管理员|超级管理员" data-module="销售管理"><div class="arthead"><span class="nid">S-06</span><h2>查看团队监控与首次承接产出</h2></div><div class="badges"><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">按业务线、首同 CC 和日期查看首次承接、首次外呼、首次接通及每位 CC 的产出。</p><h3>入口与筛选</h3>
+<p>入口：<strong>销售管理 → 团队监控</strong>。</p>
+<p>筛选顺序为：<strong>业务线 → 首跟 CC → 日期类型 → 开始日期 → 结束日期</strong>。点击 <strong>应用筛选</strong> 刷新结果，点击 <strong>重置筛选</strong> 清空条件；<strong>导出当前视图</strong> 导出当前权限与筛选范围，不按分页截断。</p>
+<p>首跟承接、首次外呼和首次接通按 Lead ID 去重。</p>
+<h3>顶部指标</h3>
+<p>页面顶部展示：</p>
+<ul><li><strong>首跟承接量</strong>：筛选中已经有首跟 CC 的线索数。</li><li><strong>首跟覆盖率</strong>：首跟承接量 ÷ 筛选范围内线索数。</li><li><strong>外呼次数</strong>：首跟集合的外呼记录数。</li><li><strong>接通次数</strong>：首跟集合中真实接通的通话记录数。</li></ul>
+<p>每张卡片右上方都有 <strong>口径</strong> 角标，可查看分子、分母、日期字段、去重键和统计范围。</p>
+<h3>首跟 CC 能力与明细</h3>
+<p>明细表按首跟 CC 展示：</p>
+<p><code>首跟 CC → 首跟承接量 → 首次外呼线索数 → 首次外呼覆盖率 → 首次接通线索数 → 首次接通覆盖率 → 外呼次数 → 接通次数</code></p>
+<p>右侧 <strong>外呼与接通</strong> 汇总区补充总体的首次外呼线索、首次接通线索及对应覆盖率。首次外呼不区分接通、拒接、无人接听或失败；首次接通只统计真实接通。</p>
+<h3>导出与异常</h3>
+<ul><li>指标卡和表格行只用于汇总，不点击跳转到销售中心或线索列表。</li><li>分母为 0 时显示“—”。</li><li>没有首跟事件时显示“历史未知”，不能用当前 CC 反推。</li><li>外呼尚在同步时保留最近成功值，并显示更新时间。</li><li>离职或改名 CC 保留历史姓名和 ID 快照。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-06-team-monitor.png" alt="团队监控" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="S-07" data-roles="销售组长|管理员|超级管理员" data-module="销售管理"><div class="arthead"><span class="nid">S-07</span><h2>查看 CC 活跃度与风险分层</h2></div><div class="badges"><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">按业务线、销售团队和统计周期查看近期销售活跃率、销售一致性与高风险 CC 占比。</p><h3>入口与筛选</h3>
+<p>入口：<strong>销售管理 → CC 活跃度看板</strong>。</p>
+<p>筛选顺序固定为：<strong>业务线 → 销售团队 → 统计周期</strong>。统计周期默认取最近 7 个完整自然日；结果受账号授权业务线和团队范围限制。</p>
+<p>操作顺序：</p>
+<ol><li>选择业务线和销售团队。</li><li>选择要查看的统计周期。</li><li>点击 <strong>查询</strong>。</li><li>需要留档时点击 <strong>导出 Excel</strong>；导出沿用当前筛选和权限范围。</li><li>点击 <strong>规则设置</strong> 查看近期观察窗口、一致性分层和风险阈值。</li></ol>
+<h3>看板怎么读</h3>
+<p>顶部展示三项指标：</p>
+<table><thead><tr><th>指标</th><th>含义</th></tr></thead><tbody><tr><td>近期销售活跃率</td><td>近期观察窗口内至少产生一个成交日的有效 CC 数 ÷ 有效 CC 数</td></tr><tr><td>销售一致性</td><td>平均出单间隔不高于当前“良好”上限的有效 CC 数 ÷ 有效 CC 数</td></tr><tr><td>高风险 CC 占比</td><td>连续未成交天数达到当前“高危”起点阈值的有效 CC 数 ÷ 有效 CC 数</td></tr></tbody></table>
+<p>有效成交只取支付成功、未被取消且未全额退款的订单。同一 CC 在同一业务日有多笔成交时只计一个成交日；平均出单间隔为有效天数 ÷ 成交日数。</p>
+<p>明细中每位有效 CC 展示：最近成交日期、连续未成交天数、平均出单间隔、一致性分层和周期内每日是否成交。休息 CC 会单独显示，但不进入指标分母。</p>
+<h3>风险状态</h3>
+<p>页面按当前规则展示健康、早期预警、有风险、高危四档及建议动作。建议动作只用于管理提示，不会自动创建任务或改变线索归属。</p>
+<h3>常见情况</h3>
+<ul><li>页面显示“该周期数据尚未发布”：当前周期尚未生成可查询快照，等待发布后再查询。</li><li>分母为 0：指标显示“—”，不会显示成 0%。</li><li>某位 CC 显示“休息”：该成员不参与连续性计算。</li><li>没有导出按钮：当前账号没有该范围的数据或导出权限。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-07-activity.png" alt="CC 活跃度看板" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="S-08" data-roles="管理员|超级管理员" data-module="销售管理"><div class="arthead"><span class="nid">S-08</span><h2>配置月度 GMV 目标与休假</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">按业务线和月份维护业务线 GMV 目标、CC 月度目标及员工休假日期，并即时影响新线索分配资格。</p><h3>入口与页面</h3>
+<p>入口：<strong>销售管理 → GMV目标与休假</strong>。</p>
+<p>页面顶部固定展示：<strong>业务线 → 月份 → 币种 → 配置状态</strong>。币种由业务线决定，只读；不同业务线、不同币种不合并计算。</p>
+<p>页面包含三个页签：</p>
+<table><thead><tr><th>页签</th><th>用途</th></tr></thead><tbody><tr><td>本月目标</td><td>配置业务线整体月度 GMV 目标，并查看目标差额和配置覆盖率</td></tr><tr><td>CC本月目标</td><td>维护授权范围内每位有效 CC 的月度 GMV 目标</td></tr><tr><td>休假配置</td><td>登记或取消 CC 的具体休假日期</td></tr></tbody></table>
+<h3>配置业务线目标</h3>
+<ol><li>选择业务线和月份。</li><li>在本月目标中查看当前版本、GMV 总目标和生效状态。</li><li>点击 <strong>调整配置</strong> 创建新版本并填写新的 GMV 总目标。</li><li>核对 <strong>CC目标合计</strong>、<strong>目标差额</strong> 和 <strong>CC目标覆盖率</strong> 后发布。</li></ol>
+<p>业务线目标与 CC 目标独立保存，修改任一侧都不会自动改写另一侧。<code>目标差额 = 业务线 GMV 目标 - CC目标合计</code>；差额只用于核对，不会自动分摊或回写。</p>
+<h3>配置 CC 目标和休假</h3>
+<ul><li>在 <strong>CC本月目标</strong> 中逐人或按当前筛选结果批量设置 CC GMV 目标。测试账号和停用账号不进入有效配置范围。</li><li>在 <strong>休假配置</strong> 中勾选一位或多位 CC，点击 <strong>登记休假</strong> 或 <strong>取消休假</strong>，选择日期并填写休假原因。</li><li>休假日只影响该日期内接收新线索的资格：自动分配会跳过休假 CC，人工分配和批量分配也会拦截。已有客户、线索归属和待办不会因休假被回收或转派。</li><li>休假不改变任何 CC 的 GMV 目标，也不折算目标。</li></ul>
+<h3>常见情况</h3>
+<ul><li>历史日期或历史月份的记录只读，不能编辑或删除。</li><li>同一 CC 的休假区间不能重叠；包含历史日期的区间整体锁定。</li><li>GMV 目标未覆盖全部 CC，或 CC目标合计不等于业务线目标时，页面会提示差额，但不会自动修改数据。</li><li>已生效版本需要调整时，应创建新版本，原始版本保留用于追溯。</li></ul>
+<h3>截图</h3>
+<p><img src="images/S-08-gmv-target.png" alt="GMV目标与休假" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-00" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-00</span><h2>营销中心配置总览</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">营销中心覆盖投放归因、售卖配置、支付入口和拉新奖励，按业务目标组合使用各功能。</p><h3>能力分组</h3>
+<table><thead><tr><th>分组</th><th>页面</th><th>用途</th></tr></thead><tbody><tr><td>投放与商品</td><td>M-01 渠道 → M-02 SKU → M-03 渠道 SKU 关联</td><td>建渠道，查可售商品，配置渠道售卖规则和价格</td></tr><tr><td>落地页</td><td>M-04 落地页 → M-05 皮肤</td><td>选择页面类型、渠道、商品、优惠和页面样式</td></tr><tr><td>短链与支付入口</td><td>M-06 短链 → M-07 专属支付链接 → M-08 通用支付链接 → M-09 账号提示</td><td>生成可追踪短链、发送付款入口并配置支付成功提示</td></tr><tr><td>拉新增长</td><td>M-10 拉新关系 → M-11 社媒推荐</td><td>绑定推荐关系、审核社媒内容并按事件发奖</td></tr></tbody></table>
+<h3>主要链路</h3>
+<p><code>渠道 → 渠道 SKU 价格方案 → 落地页 / 支付链接 → 用户注册或支付 → 用户中心 / 销售中心 / 订单</code></p>
+<p>拉新链路单独使用统一拉新记录：<code>绑定关系 → 首课 / 首购 / 社媒推荐事件 → 权益判定与发放 → 发放日志</code>。</p>
+<h3>开始前确认</h3>
+<ul><li>当前账号是否有目标业务线和对应配置权限。</li><li>商品是否已在商品系统上架；营销中心只查询 SKU，不负责新建商品。</li><li>修改渠道、价格、页面或链接前，确认是否已有投放、物料或客户正在使用。</li><li>支付和拉新奖励都涉及订单与权益，保存前核对业务线、用户、SKU、有效期和奖励状态。</li></ul><p class="updated">最后更新 2026-12-23</p></article><article id="M-01" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-01</span><h2>新增与维护渠道</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">先维护业务线下的渠道类型，再建立具体的销售、KOL、Meta、Google 等渠道；渠道码由系统生成。</p><h3>操作步骤</h3>
+<ol><li>入口：营销中心 → <strong>渠道管理</strong>。</li><li>点击 <strong>+ 新增渠道</strong>，填写渠道名称，选择所属业务线与渠道类型。</li><li>系统自动生成<strong>渠道码</strong>（如 <code>KR-HG001-T562FX</code>，由业务线、渠道类型和编号组成），可点击复制。</li><li>需要调整时点击行内 <strong>编辑</strong>。</li></ol>
+<h3>字段说明</h3>
+<table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>渠道名称</td><td>业务命名（如 Double 11.11、JP_KOL_koume_asobi）</td></tr><tr><td>渠道码</td><td>系统生成、全局唯一，用于落地页与订单归因</td></tr><tr><td>渠道类型</td><td>销售 / KOL / 投放平台等，需先维护类型</td></tr><tr><td>所属业务线</td><td>韩国、日本、越南、沙特等</td></tr><tr><td>已创建落地页</td><td>该渠道下已建的落地页数量</td></tr></tbody></table>
+<h3>完成确认</h3>
+<p>新渠道出现在列表并可复制渠道码；筛选（渠道名称/渠道码、业务线、渠道类型、投放平台）可用。</p>
+<h3>注意事项</h3>
+<ul><li>渠道是归因的根：落地页（M-04）、SKU 关联（M-03）、订单（O-01）都挂靠渠道码。</li><li>一个渠道只维护一套关联规则（见 M-03）。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-01-channels.png" alt="渠道管理" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-02" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-02</span><h2>查询可售 SKU</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">SKU 由商品系统统一维护；营销中心仅用于查询和选择已有商品。</p><h3>操作步骤</h3>
+<ol><li>入口：营销中心 → <strong>SKU 管理</strong>。</li><li>按 Product Code / Package Name 搜索，或按业务线、售卖状态筛选。</li><li>列表字段依次为：业务线、Package Name、SKU 类型、商品编码、原价、有效期、展示策略、状态。</li></ol>
+<h3>字段说明</h3>
+<ul><li><strong>商品编码</strong>通常由售卖端、业务线代码、会员等级和时长组成，例如 <code>web-th-pro-1y</code>。</li><li><strong>SKU 类型</strong>区分会员方案及不同售卖类型；套餐详情以商品系统返回数据为准。</li><li><strong>有效期</strong>展示 1W / 1M / 1Y 等时长。</li><li><strong>展示策略</strong>和<strong>状态</strong>决定推荐方式与是否可售。</li><li>原价按业务线本地货币展示；不同业务线不合并金额。</li></ul>
+<h3>完成确认</h3>
+<p>能找到目标 SKU 及其原价与有效期，用于后续渠道关联（M-03）与落地页配置（M-04）。</p>
+<h3>注意事项</h3>
+<ul><li>营销中心<strong>不能新增或修改 SKU</strong>，商品调整需走商品系统。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-02-sku.png" alt="SKU 管理" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-03" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-03</span><h2>配置渠道 SKU 关联与价格规则</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">每个渠道仅维护一套关联规则；在同一行查看每个 SKU 的售卖规则与应付金额，可配置折扣或立减。</p><h3>配置规则（页面原文）</h3>
+<blockquote class="note">一个渠道仅对应一套关联规则，可编辑现有规则并查看历史。方案内 SKU 不可重复；每个 SKU 可原价售卖、折扣或立减，<strong>优惠后价格不得低于原价的 60%</strong>。</blockquote>
+<h3>操作步骤</h3>
+<ol><li>入口：营销中心 → <strong>渠道 SKU 价格方案</strong>（页面标题为“渠道 SKU 关联”）。</li><li>点击 <strong>+ 新建关联</strong>，选择渠道（一个渠道一套规则）。</li><li>从已有 SKU（M-02）中选择商品，设置售卖方式：原价售卖 / 折扣 / 立减。</li><li>可选配置 <strong>Promo Code</strong>（未配置时显示「无折扣，不生成」）。</li><li>设置有效期；编辑现有规则会保留历史记录（行内「历史记录」）。</li></ol>
+<h3>字段说明</h3>
+<table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>SKU 与售卖规则</td><td>SKU、等级、商品编码、售卖规则、应付金额</td></tr><tr><td>Promo Code</td><td>该渠道的优惠码</td></tr><tr><td>有效期</td><td>关联生效区间</td></tr><tr><td>已绑定落地页</td><td>该方案下已建的落地页数量</td></tr><tr><td>状态</td><td>生效中 / 已结束</td></tr></tbody></table>
+<h3>完成确认</h3>
+<p>渠道行显示正确的 SKU 应付金额与有效期；状态为「生效中」。</p>
+<h3>注意事项</h3>
+<ul><li>关联决定落地页（M-04）上可售的商品与价格，改价格前先确认投放中的落地页。</li><li>优惠下限 60% 是硬约束，配置超出会被拦截。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-03-plans.png" alt="渠道 SKU 关联" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-04" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-04</span><h2>创建落地页与获取投放链接</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">先选择页面类型：获客落地页仅关联渠道；支付落地页再关联 SKU，并可选择是否使用优惠。</p><h3>创建规则（页面原文）</h3>
+<blockquote class="note">获客落地页只写入渠道、LP ID 和页面配置；支付落地页才写入所选 SKU，且仅在选择「使用优惠」时携带 Promo Code。</blockquote>
+<h3>操作步骤</h3>
+<ol><li>入口：营销中心 → <strong>落地页管理</strong>。</li><li>点击 <strong>+ 新增落地页</strong>，选择页面类型（获客落地页 / 支付落地页）。</li><li>获客落地页：选择渠道，配置页面（皮肤见 M-05）。</li><li>支付落地页：额外选择 SKU（来自渠道关联方案 M-03），如需优惠勾选「使用优惠」。</li><li>保存后生成 <strong>LP ID</strong>，可复制链接用于投放。</li></ol>
+<h3>字段说明</h3>
+<table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>页面类型</td><td>支付落地页 / 获客落地页</td></tr><tr><td>页面样式</td><td>模板 ID，如 KR_SKIN_A（来自 M-05）</td></tr><tr><td>LP ID</td><td>系统生成（如 LP-EQJVRCQURJ），可复制</td></tr><tr><td>操作</td><td>详情 / 历史记录 / 编辑 / 复制链接</td></tr></tbody></table>
+<h3>完成确认</h3>
+<p>列表出现新落地页，LP ID 可复制，「已绑定落地页」计数在渠道（M-01）中更新。</p>
+<h3>注意事项</h3>
+<ul><li>落地页挂靠渠道码，归因链路为：渠道（M-01）→ 渠道 SKU 关联（M-03）→ 落地页（本篇）→ 订单（O-01）。</li><li>更换页面样式需先在皮肤管理发布对应业务线的模板。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-04-landings.png" alt="落地页管理" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-05" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-05</span><h2>配置落地页皮肤</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">按业务线配置落地页皮肤；提交后才发布并生成模板 ID，供落地页管理选择。</p><h3>页面说明（原文）</h3>
+<blockquote class="note">按业务线配置落地页皮肤。可暂时保存草稿后离开；<strong>提交后才发布并生成模板 ID</strong>，落地页管理的「皮肤类型」按业务线选择该模板 ID。</blockquote>
+<h3>操作步骤</h3>
+<ol><li>入口：营销中心 → <strong>落地页皮肤管理</strong>。</li><li>点击 <strong>新建皮肤</strong>，选择业务线与落地页类型（支付落地页 / 获客落地页）。</li><li>配置注册方式：手机号注册成账号（有/无验证）、无注册、仅三方登录。</li><li>可保存草稿；点击提交后发布并生成模板 ID（如 <code>KR_SKIN_A</code>）。</li><li>行内操作：<strong>预览</strong>、<strong>编辑</strong>（发布后编辑会生成新版本号 V2/V3…）、<strong>操作记录</strong>。</li></ol>
+<h3>字段说明</h3>
+<table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>模板 ID</td><td>发布后生成，落地页管理（M-04）按此选择</td></tr><tr><td>状态</td><td>已发布 · V版本号 / 草稿（未发布）</td></tr><tr><td>注册方式</td><td>决定落地页上用户的注册行为</td></tr></tbody></table>
+<h3>完成确认</h3>
+<p>皮肤状态为「已发布」且有模板 ID；在落地页管理新建时可选到该模板。</p>
+<h3>注意事项</h3>
+<ul><li>未发布的草稿不会出现在落地页管理的皮肤选项中。</li><li>每次编辑发布都会产生新版本，历史可通过操作记录追溯。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-05-skins.png" alt="落地页皮肤管理" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-06" data-roles="管理员|超级管理员|短链管理岗位" data-module="营销中心"><div class="arthead"><span class="nid">M-06</span><h2>创建与维护短链</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span><span class="badge">短链管理岗位</span></div><p class="artsum">将落地页或活动地址生成品牌短链，按业务线、创建人和有效状态管理短链。</p><h3>入口与页面</h3>
+<p>入口：<strong>营销中心 → 短链管理</strong>。</p>
+<p>页面显示当前岗位可查看的本业务线短链，可按业务线、短链地址/短码/名称、创建人和有效状态筛选。</p>
+<p>列表字段依次为：业务线、短链名称、短链/原始链接、域名、备注、状态、创建人、创建时间/过期时间、操作。</p>
+<h3>新建短链</h3>
+<ol><li>点击右上角 <strong>新建短链</strong>。</li><li>选择业务线并填写短链名称、原始链接和备注。</li><li>按需设置过期时间，确认后保存。</li><li>在列表中核对状态；点击短码可复制，供投放或发送使用。</li></ol>
+<h3>维护短链</h3>
+<ul><li>点击 <strong>编辑</strong> 修改可编辑信息。</li><li>展开 <strong>更多</strong> 查看复制或停用等当前可用操作。</li><li>已过期的短链状态为“已过期”，不再对外生效；需要继续使用时重新创建或按页面允许的方式调整有效期。</li></ul>
+<h3>注意</h3>
+<ul><li>短链域名和周期额度由系统及岗位配置共同控制；达到额度限制时无法继续新建。</li><li>修改原始链接会影响所有使用该短码入口的访问，重要链接修改前先确认投放影响。</li><li>只能维护授权业务线和本人岗位允许的短链；看不到其他业务线不是数据丢失。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-06-short-links.png" alt="短链管理" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-07" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-07</span><h2>创建专属支付链接</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">为指定用户创建专属支付链接，引导用户完成对应会员方案付款，并追踪链接与支付状态。</p><h3>适用场景</h3>
+<p>专属支付链接面向<strong>一位指定用户</strong>，用于销售在沟通后发送明确的付款入口。通用二维码和活动链接使用 M-08；专属链接不要混用于公开投放。</p>
+<h3>创建入口</h3>
+<p>有两处入口：</p>
+<ol><li><strong>营销中心 → 专属支付链接</strong>，查看和管理已创建的专属链接。</li><li><strong>销售中心 → 我的跟进/已付费 → 更多 → 创建专属支付链接</strong>，从当前用户上下文创建。</li></ol>
+<p>从销售中心创建时会自动带入当前用户，避免选错对象；创建前仍需核对用户、会员方案、金额和有效期。</p>
+<h3>操作步骤</h3>
+<ol><li>从用户行内打开 <strong>创建专属支付链接</strong>。</li><li>核对用户姓名和用户 ID。</li><li>选择可售会员方案，核对等级、金额、币种和链接有效期。</li><li>确认并生成链接。</li><li>复制链接发送给用户；在专属支付链接列表中跟踪状态。</li></ol>
+<h3>状态与结果</h3>
+<ul><li>用户未支付时，链接保持待支付状态。</li><li>用户打开链接后仍未支付，销售可在跟进中继续提醒；同一用户付款后以支付成功结果为准。</li><li>链接过期后不能继续付款，需要重新创建。</li><li>付款结果回写用户和订单；归因记录保留发送链接的 CC，不因后续线索转派而改写。</li></ul>
+<h3>注意</h3>
+<ul><li>分享前核对接收人，不要把专属链接发给其他用户。</li><li>专属链接仅代表本次发送对象和方案，不替代商品配置或渠道价目表。</li><li>取消、退款、测试订单等不形成有效成交。</li></ul><p class="updated">最后更新 2026-12-23</p></article><article id="M-08" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-08</span><h2>创建与维护通用支付链接</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">为展会、物料或公开活动创建通用二维码链接，任何用户扫码登录后均可进入支付。</p><h3>入口与用途</h3>
+<p>入口：<strong>营销中心 → 通用支付链接</strong>。</p>
+<p>每一行代表一个展会、物料或活动的二维码入口。任何人扫码并登录后都能付款；用户每次登录后重新进入三方支付页，都会生成一张对应订单。</p>
+<h3>新建与编辑</h3>
+<ol><li>点击 <strong>新建通用支付链接</strong>。</li><li>填写活动名称，选择业务线、渠道和要售卖的方案。</li><li>设置有效期及页面要求的其他信息后保存。</li><li>返回列表，按需要复制或编辑链接。</li></ol>
+<h3>列表与筛选</h3>
+<p>页面分为 <strong>全部 / 收款中 / 已过期</strong> 三个页签。支持按活动名/链接号、业务线、渠道筛选，并可重置筛选。</p>
+<p>点击链接进入详情，可查看通过该链接生成的全部订单。只有状态为“收款中”的链接可继续收款。</p>
+<h3>注意</h3>
+<ul><li>通用链接不绑定单一用户，任何获得链接的人登录后都能支付；不要用它替代指定客户的专属支付链接。</li><li>过期链接仍保留历史订单，但不再接受新付款。</li><li>修改链接会影响正在使用的二维码或物料，修改前先确认投放范围。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-08-open-links.png" alt="通用支付链接" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-09" data-roles="管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-09</span><h2>配置支付确认页账号提示</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">按业务线控制支付成功后是否展示脱敏付费账号和当地 App 支持的登录方式。</p><h3>入口与范围</h3>
+<p>入口：<strong>营销中心 → 支付确认页账号提示</strong>。</p>
+<p>该配置影响普通支付落地页、通用支付链接和专属支付链接（全款或尾款）。所有业务线默认关闭。</p>
+<h3>开启或关闭</h3>
+<ol><li>在页面中选择业务线或调整状态筛选。</li><li>找到目标业务线。</li><li>打开或关闭该业务线的“支付确认页展示”开关。</li><li>核对生效范围、当地 App 支持的登录方式和最近更新时间。</li></ol>
+<p>页面同时提供 <strong>全部业务线 / 已开启 / 已关闭</strong> 快速筛选。配置保存后即时生效，并记录操作人和更新时间。</p>
+<h3>展示规则</h3>
+<ul><li>仅在查单成功后展示；待确认、首款、退款、退款中和异常订单不展示该提示。</li><li>提示展示脱敏付费账号和当地 App 支持的登录方式。</li><li>登录方式及展示顺序只读，由当地 App 决定，不能在此修改。</li><li>配置关闭或读取失败时，支付确认页隐藏提示，不影响支付结果。</li></ul>
+<h3>注意</h3>
+<ul><li>该开关只控制确认页是否展示，不改变用户账号、登录方式或订单状态。</li><li>修改影响该业务线的普通页、通用链和专属链，上线前应确认 App 端登录能力。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-09-account-hints.png" alt="支付确认页账号提示" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-10" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-10</span><h2>维护拉新关系与奖励结果</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">通过被推荐人用户 ID 建立好友推荐关系，并按首课、首购和社媒推荐结果自动判定与发放权益。</p><h3>入口</h3>
+<ul><li><strong>营销中心 → 拉新关系</strong>。</li><li><strong>用户中心 → 操作 → 维护拉新关系</strong>。</li><li><strong>销售中心 → 我的跟进/已付费 → 更多 → 新建好友推荐 / 维护拉新关系</strong>。</li></ul>
+<p>从用户中心或销售中心进入时，当前用户会自动带入，减少重复查找。</p>
+<h3>新建好友推荐</h3>
+<ol><li>点击 <strong>新建好友推荐</strong>。</li><li>核对推荐人，填写被推荐人用户 ID。</li><li>系统校验推荐人与被推荐人的业务线、注册条件、自荐和重复关系。</li><li>确认后保存绑定记录。</li></ol>
+<p>一个被推荐人只能绑定一位推荐人，已有有效关系时不能重复绑定。绑定成功后，被推荐人的注册来源更新为“拉新推荐”。</p>
+<h3>统一拉新记录</h3>
+<p>页面顶部展示推荐人数、被推荐人数、裂变 GMV 和权益发放成功率。列表把关系、事件、权益等级、发放日志和状态放在同一处，可按关系绑定时间或订单支付时间切换，并按业务线、来源、归属 CC、绑定状态、奖励状态和关键词筛选。</p>
+<p>点击 <strong>详情</strong> 可查看该关系的完整事件和发放结果。点击 <strong>导出</strong> 会按当前筛选和权限范围生成 <code>.xls</code>。</p>
+<h3>管理者审批转移</h3>
+<p>当被推荐人已有其他 CC 时，关系会进入待转移状态。销售组长、管理员或超级管理员可在拉新关系列表中点击 <strong>审批并转移</strong>：</p>
+<ul><li>审批通过：系统只把线索转移给记录中已确定的目标归属 CC，并补评估绑定后已发生但尚未发奖的事件。</li><li>驳回：保留待转移状态和审批记录，不发放奖励；可以核对原因后再处理。</li></ul>
+<p>计划发放给权益接收人的权益等级和发放结果以系统判定为准。<strong>添加会员时长</strong> 是独立后台操作，不作为拉新奖励入口。</p>
+<h3>注意</h3>
+<ul><li>奖励由首课完课、首次购买和社媒推荐审核结果触发，绑定关系本身不会直接发奖。</li><li>转派只改变当前跟进归属，不重写历史关系、操作 CC 和已产生的 GMV。</li><li>原推荐人或归属 CC 离职后，历史记录继续保留；新负责人只承接后续处理权。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-10-referral-relations.png" alt="拉新关系" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="M-11" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="营销中心"><div class="arthead"><span class="nid">M-11</span><h2>登记与审核社媒推荐</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">由 CC 代用户登记社媒内容，社媒运营审核并按审核和官方选中结果自动发放拉新权益。</p><h3>入口</h3>
+<ul><li><strong>营销中心 → 社媒推荐</strong>。</li><li><strong>销售中心 → 我的跟进/已付费 → 更多 → 登记社媒推荐</strong>。</li><li><strong>用户中心 → 操作 → 登记社媒推荐</strong>。</li></ul>
+<h3>登记内容</h3>
+<ol><li>点击 <strong>登记社媒推荐</strong>。</li><li>核对被推荐人用户 ID 和登记 CC。</li><li>选择平台、内容类型，填写内容链接，或按页面要求上传文件。</li><li>确认已取得必要授权后提交。</li><li>提交后记录进入“待审核”，等待社媒运营处理。</li></ol>
+<p>同一用户针对同一内容文件或链接只生成一条有效记录。本期不提供 App 用户自助投稿，也不自动抓取第三方平台结果。</p>
+<h3>审核与发奖</h3>
+<ul><li>社媒运营在列表中查看内容并填写审核结果。</li><li>审核有效后，系统继续读取官方是否选中内容，并按当前奖励规则自动生成权益事件、判定等级并发放权益。</li><li>奖励状态、权益等级、发放日志和审核信息均可回查；审核无效时不生成奖励，并保存原因和备注。</li></ul>
+<h3>列表与导出</h3>
+<p>页面可按日期范围、业务线、登记 CC、平台、审核状态、选中状态、奖励状态和关键词筛选，字段覆盖投稿 ID、被推荐人、登记 CC、平台、内容、提交时间、审核、选中、权益与操作。</p>
+<p>点击 <strong>导出</strong> 生成当前筛选和权限范围内的 <code>.xls</code>。</p>
+<h3>注意</h3>
+<ul><li>登记时不要提交未经授权的截图、联系人或第三方内容。</li><li>“审核有效”“官方已选中”和“权益已发放”是三个不同状态，不要混读。</li><li>CC 只能代正式用户登记；重复内容、重复回调按同一记录处理，不重复发奖。</li></ul>
+<h3>截图</h3>
+<p><img src="images/M-11-social-recommendations.png" alt="社媒推荐" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="O-01" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="用户与订单"><div class="arthead"><span class="nid">O-01</span><h2>查询订单、核对支付与导出</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">在订单中心统一查询 App 事件、App 待支付和 Web 订单，核对状态、支付与商品并导出。</p><h3>入口</h3>
+<p>入口：<strong>订单管理 → 订单中心</strong>。</p>
+<p>订单中心合并 App 事件、App 待支付和 Web 订单；App 订单保留原订单号与来源，当前不提供统一详情。</p>
+<h3>查询步骤</h3>
+<p>搜索框支持：<strong>订单 ID / 用户 ID / 手机号 / 商品名称 / 优惠码</strong>。</p>
+<p>基础筛选依次为：<strong>业务线 → 用户类型 → 订单状态 → 支付方式</strong>。点击 <strong>更多筛选</strong> 可展开其他条件，点击 <strong>重置筛选</strong> 清空。</p>
+<p>核对顺序建议：</p>
+<ol><li>优先用用户 ID 或订单 ID 定位。</li><li>核对订单来源、商品、订单状态、支付方式、支付时间和金额。</li><li>点击金额或商品信息查看详情与状态明细。</li><li>需要批量对账时，先缩小业务线、状态、支付方式和时间范围，再点击 <strong>导出</strong>。</li></ol>
+<h3>常见判断</h3>
+<table><thead><tr><th>现象</th><th>检查</th></tr></thead><tbody><tr><td>用户说已付款但订单未支付</td><td>核对支付方式、时间、订单号和支付服务回调状态</td></tr><tr><td>找不到 App 订单</td><td>确认订单号、用户 ID、业务线，以及当前订单是在 App 事件、App 待支付还是 Web 来源</td></tr><tr><td>金额不一致</td><td>区分原价、优惠、实付和币种，不要跨币种直接比较</td></tr><tr><td>已取消或退款</td><td>以当前订单状态和支付明细为准，不按首次支付成功长期保留成交</td></tr></tbody></table>
+<h3>导出与注意</h3>
+<ul><li>导出使用当前筛选范围，默认 <code>.xls</code>，需要订单查看与导出权限。</li><li>取消、全额退款和测试订单不形成有效成交或 GMV。</li><li>订单信息包含用户和支付敏感数据，只用于授权业务。</li><li>单笔异常订单可到 <strong>订单管理 → 支付监控</strong> 查看失败原因和未付用户跟进情况，见 O-02。</li></ul>
+<h3>截图</h3>
+<p><img src="images/O-01-orders.png" alt="订单中心" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="O-02" data-roles="管理员|超级管理员" data-module="用户与订单"><div class="arthead"><span class="nid">O-02</span><h2>使用支付监控定位支付异常</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">通过运行概览、厂商对比、失败订单和用户跟进四个视图定位支付失败并查看未付用户。</p><h3>入口与权限</h3>
+<p>入口：<strong>订单管理 → 支付监控</strong>。</p>
+<p>页面为只读分析视图，沿用现有订单查看权限和业务线数据范围；不显示无权限业务线的数据。页面顶部显示数据截至时间和操作人时区。</p>
+<h3>筛选</h3>
+<p>筛选顺序为：<strong>国家/地区 → 支付厂商/渠道 → 观察窗口 → 支付方式</strong>。观察窗口默认最近 7 天，点击 <strong>重置</strong> 可清除筛选。</p>
+<h3>四个视图</h3>
+<table><thead><tr><th>页签</th><th>用途</th></tr></thead><tbody><tr><td>运行概览</td><td>查看订单支付概览及整体、技术、业务成功率</td></tr><tr><td>厂商对比</td><td>对比不同支付厂商或渠道的表现</td></tr><tr><td>失败订单</td><td>定位失败订单和失败原因</td></tr><tr><td>用户跟进</td><td>查看支付失败或仍未支付的用户，支持后续触达判断</td></tr></tbody></table>
+<p>整体成功率为主指标；归因待核实并入业务失败，待确认不计入成功率。不同成功率应使用同一业务线、支付方式、厂商和观察窗口，避免跨口径比较。</p>
+<h3>使用建议</h3>
+<ol><li>先看运行概览，判断问题集中在技术失败还是业务失败。</li><li>切换到厂商对比，确认是否集中在单一支付厂商或渠道。</li><li>在失败订单中按筛选范围定位具体失败记录。</li><li>需要触达用户时，再进入用户跟进并沿用现有销售跟进流程。</li></ol>
+<h3>注意</h3>
+<ul><li>“尚未取数”或“数据截至”不是实时支付结果；排查单笔订单仍应到订单中心核对。</li><li>支付监控只读，不在本页退款、改单、补单或修改用户状态。</li><li>失败订单和联系信息属于敏感数据，只按业务需要使用。</li></ul>
+<h3>截图</h3>
+<p><img src="images/O-02-payment-monitor.png" alt="支付监控" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="U-00" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="用户与订单"><div class="arthead"><span class="nid">U-00</span><h2>用户与订单管理总览</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">用户中心、订单中心和支付监控的入口与常用任务索引。</p><table><thead><tr><th>页面</th><th>手册</th><th>常用操作</th></tr></thead><tbody><tr><td>用户管理 → 用户列表</td><td>U-01</td><td>查询用户、查看资料和学习信息、领取无归属线索、维护会员与拉新关系、导出</td></tr><tr><td>订单管理 → 订单中心</td><td>O-01</td><td>查询 App/Web 订单、核对支付与状态、导出</td></tr><tr><td>订单管理 → 支付监控</td><td>O-02</td><td>查看支付成功率、厂商表现、失败订单和未付用户</td></tr></tbody></table>
+<p>用户、订单和销售中心的联动关系：</p>
+<p><code>用户注册并留资 → 线索进入销售中心 → 用户支付 → 订单与支付监控可见 → 用户继续保留在已付费列表</code></p>
+<p>用户中心线索领取不会改变业务线，只把当前 CC 改为操作人；领取前确认该线索属于可领取范围。</p><p class="updated">最后更新 2026-12-23</p></article><article id="U-01" data-roles="销售专员|销售组长|管理员|超级管理员" data-module="用户与订单"><div class="arthead"><span class="nid">U-01</span><h2>查找用户、领取线索与处理用户问题</h2></div><div class="badges"><span class="badge">销售专员</span><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">在用户中心按用户、来源、投放和状态查找用户，查看资料与学习信息，并处理线索领取、会员和拉新关系。</p><h3>入口与筛选</h3>
+<p>入口：<strong>用户管理 → 用户列表</strong>，页面标题为“用户中心”。</p>
+<p>基础搜索支持 <strong>用户 ID / 姓名 / 登录账号</strong>。筛选顺序为：</p>
+<p><code>用户类型 → 注册方式 → 注册来源 → 渠道来源-落地页 → 渠道来源-App → 广告渠道 → 活动 → 广告组 → 广告 → 业务线 → 用户状态 → 用户咨询预约 → 注册时间</code></p>
+<p>设置条件后查询；点击 <strong>重置</strong> 清空条件。业务线和组织范围由当前账号权限决定。</p>
+<h3>列表怎么看</h3>
+<p>用户列表覆盖身份、来源、状态、预约、投放和归属信息。常用核对字段包括：</p>
+<table><thead><tr><th>字段组</th><th>用途</th></tr></thead><tbody><tr><td>用户 ID / 姓名 / 登录账号</td><td>跨用户、订单和线索定位同一人</td></tr><tr><td>用户类型 / 用户状态</td><td>判断正式或游客，以及未付费、体验、已付费等阶段</td></tr><tr><td>注册方式 / 注册来源</td><td>排查手机号、三方登录和拉新来源</td></tr><tr><td>渠道、广告渠道、活动、广告组、广告</td><td>核对投放归因</td></tr><tr><td>用户咨询预约 / 预约时间</td><td>查看预约结果</td></tr><tr><td>年龄段 / 课程等级 / 学习程度</td><td>了解课程匹配</td></tr><tr><td>到期时间 / 优惠码</td><td>核对权益和价格来源</td></tr><tr><td>CC / 最近修改人 / 操作</td><td>查看归属与执行动作</td></tr></tbody></table>
+<h3>领取无归属线索</h3>
+<p>用户中心提供线索领取动作，用于回收人员从用户列表直接处理无归属线索：</p>
+<ol><li>搜索或筛选出目标用户。</li><li>确认该用户有关联线索、注册方式为手机号且当前 CC 为空。</li><li>单条操作直接点击行内领取；批量领取只能选择<strong>当前页已勾选</strong>的可领取记录，并先确认。</li><li>成功后刷新，确认当前 CC 变为本人，再到销售中心“我的跟进”核对。</li></ol>
+<p>领取不会覆盖已有 CC，不会改变业务线；当前业务组织更新为领取人的主组织并保留组织快照。</p>
+<h3>其他常见操作</h3>
+<ul><li><strong>修改信息 / 添加会员时长 / 修改正式课等级等</strong>：从行内 <strong>操作</strong> 进入，核对用户和修改内容后提交。</li><li><strong>维护拉新关系 / 登记社媒推荐</strong>：同样从用户行内操作进入，当前用户自动带入；规则见 M-10、M-11。</li><li><strong>查看短信验证码</strong>：仅在处理该用户登录问题且账号有权限时使用，不转发、不截图。</li><li><strong>导出</strong>：导出当前筛选范围，默认 <code>.xls</code>；导出需要独立权限。</li></ul>
+<h3>没有操作按钮怎么办</h3>
+<ul><li>游客可能没有登录账号，因而不提供相关操作。</li><li>角色或数据范围不包含该动作时，按钮不会显示。</li><li>先检查角色、业务线和组织权限；仍不符合时再由管理员调整，不通过修改 URL 绕过。</li></ul>
+<h3>注意</h3>
+<p>手机号、验证码和导出数据属于敏感信息。领取线索和修改会员后，以刷新结果、销售中心及订单记录共同确认。</p>
+<h3>截图</h3>
+<p><img src="images/U-01-userlist.png" alt="用户中心" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="A-01" data-roles="超级管理员|管理员" data-module="系统管理"><div class="arthead"><span class="nid">A-01</span><h2>配置组织架构、角色与权限</h2></div><div class="badges"><span class="badge adm">超级管理员</span><span class="badge adm">管理员</span></div><p class="artsum">在系统配置中维护组织架构、成员、角色、RBAC 模块权限和操作日志，理解功能权限与数据范围的区别。</p><h3>入口与页面</h3>
+<p>入口：<strong>系统管理 → 系统配置</strong>。</p>
+<p>页面包含四个页签：</p>
+<table><thead><tr><th>页签</th><th>用途</th><th>详细手册</th></tr></thead><tbody><tr><td>组织架构</td><td>维护业务线下的组织树和成员主组织</td><td>本篇</td></tr><tr><td>成员账号</td><td>新增成员、分配角色与业务线、绑定主组织与外呼</td><td>A-06</td></tr><tr><td>角色权限</td><td>定义角色、功能模块和操作级别</td><td>本篇</td></tr><tr><td>操作日志</td><td>追溯组织、成员、角色和规则变更</td><td>A-05</td></tr></tbody></table>
+<h3>组织架构</h3>
+<p>组织架构是数据归属与组织范围的基础。业务线位于组织树根节点，可继续向下建立部门、小组等节点。</p>
+<ol><li>打开 <strong>系统配置 → 组织架构</strong>。</li><li>选择业务线，查看或展开组织节点。</li><li>新增下级组织或选择现有组织后维护；节点名称和层级以当前可配置范围为准。</li><li>调整成员时，为每名成员设置该业务线内的唯一主组织。</li><li>涉及调岗、组织调整或停用前，确认成员名下线索和待办的交接方式。</li></ol>
+<p>组织调整会保存组织快照。成员调岗不会自动把已有线索带走；没有明确交接时，仍按当前规则处理。组织节点不向业务用户提供直接删除，需先完成成员和关联配置迁移。</p>
+<h3>角色权限</h3>
+<ol><li>进入 <strong>系统配置 → 角色权限</strong>。</li><li>查看角色、职责说明、数据权限、成员数和操作。</li><li>点击 <strong>+ 新增角色</strong> 创建角色；也可点击 <strong>RBAC 模块配置</strong> 查看模块与操作能力。</li><li>对已有角色点击 <strong>查看权限</strong> 或 <strong>编辑权限</strong>。</li><li>保存后检查角色下成员的新菜单和数据范围。</li></ol>
+<p>当前页面用“可操作 / 只读 / 无权限”表达权限层级：</p>
+<ul><li><strong>可操作</strong>：查看、新增、编辑或执行对应动作。</li><li><strong>只读</strong>：可查看或导出，但不能修改。</li><li><strong>无权限</strong>：菜单不可见。</li></ul>
+<h3>功能权限与数据范围</h3>
+<ul><li><strong>角色</strong> 决定能否进入模块和执行动作。</li><li><strong>业务线</strong> 决定数据属于哪条业务。</li><li><strong>组织范围</strong> 决定可查看本人、组织子树还是账号获授权的全部节点。</li><li><strong>敏感动作</strong> 如手机号明文、导出、添加会员、修改归属、外呼等需要单独授权。</li></ul>
+<p>修改任一维度后，都要同时核对其余维度，不能把“能看到菜单”当成“能看所有数据”。</p>
+<h3>注意</h3>
+<ul><li>权限变更影响该角色全部成员；保存前确认角色和影响范围。</li><li>历史组织快照不回写；新的查询、分配和统计使用当前配置。</li><li>每次组织、成员、角色和规则变更都应能在操作日志中追溯。</li></ul>
+<h3>截图</h3>
+<p><img src="images/A-01-roles.png" alt="系统配置角色权限" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article><article id="A-02" data-roles="销售组长|管理员|超级管理员" data-module="系统管理"><div class="arthead"><span class="nid">A-02</span><h2>配置线索分配、回收与冻结</h2></div><div class="badges"><span class="badge">销售组长</span><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">在分配与掉库设置中按业务线维护渠道分组、销售权重、首次外呼改派、未成交回收和冻结规则。</p><h3>入口</h3>
+<p>入口：<strong>销售管理 → 销售中心 → 分配与掉库设置</strong>。</p>
+<p>先选择 <strong>所属业务线</strong>，再在页签间维护：<strong>分组规则、销售权重、掉库规则、未成交回收、首次外呼改派、冻结配置</strong>。保存前核对当前业务线；取消或关闭会放弃未保存草稿。</p>
+<h3>分组规则</h3>
+<p>用于把指定渠道的新线索路由到目标小组：</p>
+<ol><li>点击 <strong>新增规则</strong>。</li><li>多选一个或多个<strong>渠道</strong>，再通过组织树多选<strong>目标小组</strong>。</li><li>确认启用状态并保存规则，再保存整个面板。</li><li>同一业务线中，同一渠道只能属于一条规则。</li></ol>
+<p>命中规则后，只从所选小组内账号启用、岗位符合且权重大于 0 的成员中分配；没有合格接收人时进入业务线待分配池，不会跨到未选小组。未命中渠道时沿用原业务线权重。</p>
+<h3>销售权重</h3>
+<ul><li>每名领取人一行，配置 <code>领取人 → 主组织 → 分配权重 → Email</code>。</li><li>权重为 0 表示不参与自动分配，但不影响已有线索。</li><li>主组织筛选只收窄当前表格展示，不改变成员的分配资格。</li><li>修改后只影响保存后新进入未分配态的线索，不重分已有归属。</li></ul>
+<h3>首次外呼改派</h3>
+<p>按当前分配周期判断是否在外呼时限内产生任意外呼记录。未外呼且达到条件时，可按配置改派给其他有效 CC；累计改派达到上限或没有候选 CC 时进入公海。首次接通不参与该规则的门槛判断。</p>
+<h3>未成交回收</h3>
+<p>页面分别维护独立规则：</p>
+<ul><li><strong>从未预约回收</strong>：线索在时限内没有形成有效预约。</li><li><strong>预约后未成交回收</strong>：预约后仍未完成成交。</li><li><strong>支付链接过期后保护</strong>：为已发有效支付链接保留额外保护时间。</li></ul>
+<p>每条规则有独立开关。有效付款、有效预约、有效支付链接和额度内冻结优先阻止回收。回收后线索回到公海待领取；系统按配置决定是否继续自动分配。</p>
+<h3>冻结配置</h3>
+<ul><li>按业务线设置每名 CC 的统一冻结上限，默认 50 条，可在 0–200 范围调整。</li><li>开启自动解冻时，冻结到期自动释放额度并重新判断回收；关闭时不会自动到期。</li><li>降额不会强制解冻已有线索，只阻止新增冻结。</li><li>付款、转派、退回、再次领取、账号停用或离职时按规则释放冻结。</li></ul>
+<h3>注意</h3>
+<p>旧版“领取后 7200 分钟无跟进记录自动掉库”已下线，不再作为当前规则。所有配置保存后按业务线生效；历史线索、已结束事件和已产生归属不因新规则重算。</p><p class="updated">最后更新 2026-12-23</p></article><article id="A-03" data-roles="超级管理员|管理员|销售组长" data-module="系统管理"><div class="arthead"><span class="nid">A-03</span><h2>理解权限、数据范围与敏感操作</h2></div><div class="badges"><span class="badge adm">超级管理员</span><span class="badge adm">管理员</span><span class="badge">销售组长</span></div><p class="artsum">区分角色功能、业务线、组织数据范围和对象操作权限，判断菜单、数据与按钮为什么可见或不可见。</p><h3>四层权限</h3>
+<table><thead><tr><th>层级</th><th>决定什么</th><th>配置位置</th></tr></thead><tbody><tr><td>角色功能权限</td><td>能否进入模块、执行动作</td><td>系统配置 → 角色权限</td></tr><tr><td>业务线范围</td><td>能访问哪些业务线</td><td>角色与成员业务线</td></tr><tr><td>组织数据范围</td><td>能看本人、组织子树还是全部授权节点</td><td>成员在该业务线的主组织与数据授权</td></tr><tr><td>敏感操作</td><td>能否查看手机号、导出、修改会员或执行其他高风险动作</td><td>角色动作权限</td></tr></tbody></table>
+<p>“全节点”只表示当前账号获得授权的全部节点，不代表全公司。不同业务线之间默认隔离。</p>
+<h3>常见判断</h3>
+<ul><li><strong>菜单看不到</strong>：角色没有模块权限。</li><li><strong>菜单可见但无数据</strong>：检查业务线、主组织、数据授权和页面筛选。</li><li><strong>只能看本人</strong>：普通销售通常只访问本人线索及授权公共池。</li><li><strong>看得到用户但看不到手机号或导出</strong>：敏感能力需单独授权。</li><li><strong>直接打开链接被拦截</strong>：后端按当前权限判断，复制 URL 不能绕过。</li><li><strong>成员调岗后历史数据消失</strong>：检查本人范围与组织快照；历史事件不按新组织重算。</li></ul>
+<h3>公共池、本人与组织</h3>
+<ul><li>公海是业务线或组织公共池，未领取前不属于“本人”。</li><li>领取或分配后才成为当前 CC 的本人线索。</li><li>组织范围决定能否查看和管理组织子树；线索当前业务归属只保留一个节点，并记录事件时组织快照。</li><li>管理员不因有配置权限就自动获得所有客户联系方式、录音或导出权限。</li></ul>
+<h3>敏感操作</h3>
+<p>以下能力必须按业务必要性授权：</p>
+<ul><li>查看手机号明文、短信验证码。</li><li>回放或下载录音、文字稿。</li><li>导出用户、线索、订单或通话数据。</li><li>添加会员时长、调整正式课等级、修改或转派归属。</li><li>冻结、退回公海、批量分配、外呼和修改业务规则。</li></ul>
+<p>操作前确认用户、原因和范围；操作后核对列表、详情和操作日志。涉及个人信息或跨业务线数据时，按公司合规要求处理。</p>
+<h3>相关页面</h3>
+<ul><li>角色与组织：A-01</li><li>分配与回收规则：A-02</li><li>成员账号：A-06</li><li>操作日志：A-05</li></ul><p class="updated">最后更新 2026-12-23</p></article><article id="A-05" data-roles="超级管理员|管理员" data-module="系统管理"><div class="arthead"><span class="nid">A-05</span><h2>查询系统配置操作日志</h2></div><div class="badges"><span class="badge adm">超级管理员</span><span class="badge adm">管理员</span></div><p class="artsum">在系统配置 → 操作日志页签，按模块、操作人、时间范围追溯谁在什么时间改了什么配置。</p><h3>操作步骤</h3>
+<ol><li>入口：系统管理 → 系统配置 → <strong>操作日志</strong> 页签。</li><li>按需组合筛选：<strong>模块</strong>（如成员账号、角色权限）、<strong>操作人邮箱</strong>、<strong>开始/结束时间</strong>。</li><li>点击 <strong>搜索</strong> 查看结果，列表字段为：模块、操作行为（新增/编辑/启用/停用等）、操作对象、操作人、操作时间。</li></ol>
+<h3>完成确认</h3>
+<p>能定位到目标变更记录，确认操作人与发生时间。</p>
+<h3>注意事项</h3>
+<ul><li>角色权限与成员账号的每一次变更都会自动记录，无需人工登记。</li><li>日志仅用于追溯核查，不可修改或删除。</li><li>建议管理员每周抽查一次与权限、外呼绑定相关的变更记录（见 A-03 的合规留存要求）。</li></ul>
+<h3>截图</h3>
+<p><img src="images/A-01-logs.png" alt="操作日志页签" loading="lazy"></p><p class="updated">最后更新 2026-11-10</p></article><article id="A-06" data-roles="超级管理员|管理员" data-module="系统管理"><div class="arthead"><span class="nid">A-06</span><h2>管理成员账号、组织与角色</h2></div><div class="badges"><span class="badge adm">超级管理员</span><span class="badge adm">管理员</span></div><p class="artsum">在成员账号中新增或编辑成员，分配角色、业务线、主组织和岗位，并维护账号状态与外呼绑定。</p><h3>入口</h3>
+<p>入口：<strong>系统管理 → 系统配置 → 成员账号</strong>。</p>
+<p>列表和筛选用于定位成员，常见字段包括邮箱、昵称、角色、业务线、主组织、岗位、状态、外呼绑定和操作。</p>
+<h3>新增成员</h3>
+<ol><li>点击 <strong>新增成员</strong>。</li><li>填写企业邮箱与昵称。</li><li>分配角色和业务线；为每条业务线选择唯一主组织。</li><li>按岗位选择允许的岗位标签，例如 CC、短链管理或 TMK。</li><li>需要外呼的坐席再完成外呼绑定。</li><li>保存后核对成员状态，并让成员重新登录确认菜单与数据范围。</li></ol>
+<h3>编辑成员与账号状态</h3>
+<ul><li>点击行内 <strong>编辑成员</strong> 修改角色、业务线、主组织或岗位。</li><li>需要外呼时点击 <strong>绑定外呼</strong>；已绑定时使用 <strong>管理外呼</strong>。</li><li>长期不用或离职时将状态设为 <strong>停用</strong>。停用会立即失去登录、分配、领取、查询和导出权限，但不删除历史跟进、组织快照和通话记录。</li><li>恢复人员时重新启用并检查角色、业务线和主组织是否仍有效。</li></ul>
+<h3>调岗与离职</h3>
+<ul><li>调岗需明确处理当前持有线索、待办和交接人，不会因更换主组织自动带走全部客户。</li><li>离职或停用时，冻结会按规则释放，当前线索进入交接流程；历史归属和组织快照保留。</li><li>需要重新分配时，由有权限的销售组长或管理员进入销售中心处理，并在操作日志核对结果。</li></ul>
+<h3>常见问题</h3>
+<ul><li><strong>登录后菜单不对</strong>：检查角色和岗位。</li><li><strong>能看到菜单但看不到数据</strong>：检查业务线和主组织。</li><li><strong>没有某动作</strong>：检查角色是否含该动作和导出等敏感权限。</li><li><strong>无法被自动分配</strong>：检查账号是否启用、主组织是否有效、是否休假，以及销售权重是否大于 0。</li></ul><p class="updated">最后更新 2026-12-23</p></article><article id="A-07" data-roles="管理员|超级管理员" data-module="系统管理"><div class="arthead"><span class="nid">A-07</span><h2>管理号码池与接通率</h2></div><div class="badges"><span class="badge adm">管理员</span><span class="badge adm">超级管理员</span></div><p class="artsum">按供应商、线路、业务线和状态维护外呼号码，并查看号码最近 7 天接通率。</p><h3>入口</h3>
+<p>入口：<strong>系统管理 → 号码池管理</strong>。</p>
+<p>页面标题下方显示当前号码总数。右上角提供 <strong>刷新</strong>、<strong>批量导入</strong>、<strong>新增号码</strong>。</p>
+<h3>筛选与字段</h3>
+<p>筛选顺序：<strong>号码 → 供应商 → 线路 → 业务线 → 状态 → 统计开始日期 → 统计结束日期</strong>。</p>
+<p>接通率默认统计最近 7 天（含今天）。点击 <strong>查询</strong> 更新结果，点击 <strong>重置</strong> 清空条件。</p>
+<p>列表字段依次为：号码、供应商、线路、接通率、归属业务线、状态、操作。</p>
+<h3>新增或批量导入</h3>
+<ol><li>点击 <strong>新增号码</strong>，填写号码、供应商、线路、业务线和初始状态。</li><li>需要批量维护时点击 <strong>批量导入</strong>，先下载或按页面提示填写模板，再上传文件。</li><li>导入完成后核对成功、失败和跳过记录。</li><li>在列表中确认归属业务线、线路和状态。</li></ol>
+<h3>维护与排查</h3>
+<ul><li>修改号码配置前先确认线路仍在服务期内。</li><li>接通率低时，结合统计周期、线路和其他号码对比，再决定是否调整号码状态。</li><li>停用号码不会删除历史通话记录，但会影响后续可选号码范围。</li></ul>
+<h3>注意</h3>
+<ul><li>号码池属于外呼基础设施，只对授权管理员开放。</li><li>号码、供应商凭证和通话记录属于敏感信息，不截图外传，也不使用无授权的号码。</li><li>号码变更应与外呼负责人确认，避免影响正在投放或跟进的业务线。</li></ul>
+<h3>截图</h3>
+<p><img src="images/A-07-number-pool.png" alt="号码池管理" loading="lazy"></p><p class="updated">最后更新 2026-12-23</p></article>
+  </main>
+</div>
+<script>
+(function(){
+var chips=document.querySelectorAll('.chip[data-role]');
+var items=document.querySelectorAll('.navitem[data-target]');
+var arts=document.querySelectorAll('article[data-roles]');
+var emptyTip=document.getElementById('empty-tip');
+var navToggle=document.getElementById('mobile-nav-toggle');
+var navBody=document.getElementById('nav-body');
+var ALL=document.body.dataset.all;
+var curRole=ALL, kw='';
+function apply(){
+  var visible=0;
+  arts.forEach(function(a){
+    var roles=(a.dataset.roles||'').trim().split(/\s*\|\s*/);
+    var okRole=(curRole===ALL)||roles.indexOf(curRole)>=0;
+    var okKw=!kw||a.textContent.toLowerCase().indexOf(kw)>=0;
+    var show=okRole&&okKw;
+    a.classList.toggle('hidden',!show);
+    if(show)visible++;
+  });
+  var navByTarget={};
+  items.forEach(function(n){navByTarget[n.dataset.target]=n;});
+  arts.forEach(function(a){
+    var n=navByTarget[a.id];
+    if(n)n.classList.toggle('hidden',a.classList.contains('hidden'));
+  });
+  document.querySelectorAll('.navgroup').forEach(function(g){
+    var any=g.querySelector('.navitem:not(.hidden)');
+    g.classList.toggle('hidden',!any);
+  });
+  document.querySelectorAll('.quickcard[data-quick-module]').forEach(function(card){
+    var any=Array.prototype.some.call(arts,function(a){
+      return a.dataset.module===card.dataset.quickModule && !a.classList.contains('hidden');
+    });
+    card.classList.toggle('hidden',!any);
+  });
+  emptyTip.style.display=visible?'none':'block';
+}
+chips.forEach(function(c){c.addEventListener('click',function(){
+  chips.forEach(function(x){x.classList.remove('on')});
+  c.classList.add('on');curRole=c.dataset.role;apply();
+});});
+document.getElementById('q').addEventListener('input',function(e){
+  kw=e.target.value.trim().toLowerCase();apply();
+});
+if(navToggle&&navBody){navToggle.addEventListener('click',function(){
+  var open=navBody.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded',open?'true':'false');
+});}
+apply();
+})();
+</script>
+</body>
+</html>

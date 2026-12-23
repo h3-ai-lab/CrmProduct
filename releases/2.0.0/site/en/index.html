@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dino CRM Handbook</title>
+<link rel="alternate" hreflang="zh-CN" href="../index.html">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2733;--ink2:#5b6b7c;--ink3:#8a97a6;--line:#e3e8ee;
+--blue:#2b5ca8;--blue2:#eef3fa;--amber:#b7791f;--amber2:#fdf6e9;--green:#2e7d5b;--radius:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.7}
+.layout{display:flex;min-height:100vh}
+/* 侧栏 */
+.sidebar{width:264px;flex:0 0 264px;background:var(--card);border-right:1px solid var(--line);
+position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px 30px}
+.brand{display:flex;align-items:baseline;gap:8px;padding:2px 8px 12px}
+.brand b{font-size:16.5px}.brand span{font-size:11.5px;color:var(--ink3)}
+.langbar{padding:0 8px 12px}
+.langbar a{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:99px;
+border:1px solid var(--line);color:var(--ink2);text-decoration:none}
+.langbar a:hover{border-color:var(--blue);color:var(--blue)}
+.versionbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+padding:0 8px 12px;font-size:11.5px;color:var(--ink3)}
+.versionbar .ver{background:var(--blue2);color:var(--blue);padding:2px 8px;border-radius:99px;
+font-family:ui-monospace,Menlo,monospace}
+.versionbar a{color:var(--blue);text-decoration:none}
+.versionbar a:hover{text-decoration:underline}
+.mobile-nav-toggle{display:none;width:100%;margin:0 0 10px;padding:9px 12px;border:1px solid var(--line);
+border-radius:8px;background:#fff;color:var(--ink2);font:inherit;text-align:left;cursor:pointer}
+.rolebar{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;
+color:var(--ink2);cursor:pointer;user-select:none}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.searchbox{margin:0 8px 16px}
+.searchbox input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none}
+.searchbox input:focus{border-color:var(--blue)}
+.navgroup{margin-bottom:14px}
+.navgroup h4{font-size:11.5px;color:var(--ink3);letter-spacing:.08em;padding:0 8px 6px;font-weight:600}
+.navitem{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--ink2);
+font-size:13px;text-decoration:none;line-height:1.4}
+.navitem:hover{background:var(--blue2)}
+.navitem .nid{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--blue);
+background:var(--blue2);padding:1px 6px;border-radius:4px;flex:0 0 auto}
+.navitem .t{flex:1}
+.navitem.hidden{display:none}
+.navgroup.hidden{display:none}
+/* 主区 */
+.main{flex:1;min-width:0;padding:26px 34px 80px;max-width:920px}
+.hero{margin-bottom:8px}
+.hero h1{font-size:22px;margin-bottom:6px}
+.hero p{color:var(--ink2);font-size:13.5px}
+.stats{display:flex;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 16px}
+.stat b{font-size:19px;display:block}.stat span{font-size:11.5px;color:var(--ink3)}
+.quickgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 24px}
+.quickcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+padding:14px 16px;text-decoration:none;color:var(--ink);transition:.16s ease}
+.quickcard:hover{border-color:#b9cbe5;box-shadow:0 4px 14px rgba(37,65,99,.08);transform:translateY(-1px)}
+.quickcard strong{display:block;font-size:14px;margin-bottom:5px}
+.quickcard span{font-size:12px;color:var(--ink2)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;
+margin:18px 0;scroll-margin-top:20px}
+article.hidden{display:none}
+.arthead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.arthead .nid{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--blue);
+background:var(--blue2);padding:2px 8px;border-radius:5px}
+.arthead h2{font-size:18px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.badge{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--blue2);color:var(--blue)}
+.badge.adm{background:var(--amber2);color:var(--amber)}
+.artsum{color:var(--ink2);font-size:13.5px;margin-bottom:12px}
+.updated{font-size:11.5px;color:var(--ink3);text-align:right;margin-top:14px}
+article h3{font-size:14.5px;margin:20px 0 8px;padding-left:10px;border-left:3px solid var(--blue)}
+article h4{font-size:13.5px;margin:14px 0 6px;color:var(--ink2)}
+article ol,article ul{padding-left:22px;margin:8px 0}
+article li{margin:4px 0}
+article table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+article th,article td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+article th{background:#f4f7fa;font-weight:600}
+article blockquote.note{background:var(--amber2);border-left:3px solid var(--amber);
+padding:9px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px;color:#6b5518}
+article code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#f1f5f8;
+padding:1px 5px;border-radius:4px;color:#2c5480}
+article img{max-width:100%;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+article a{color:var(--blue)}
+.empty-tip{display:none;color:var(--ink3);font-size:13px;padding:30px;text-align:center}
+/* 打印 */
+@media print{
+.sidebar{display:none}.main{padding:0;max-width:none}
+article{border:none;page-break-inside:avoid;margin:14px 0}
+body{background:#fff}
+}
+@media (max-width:900px){
+.layout{display:block}
+.sidebar{width:auto;position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+.mobile-nav-toggle{display:block}
+.navbody{display:none}.navbody.open{display:block}
+.main{padding:18px 16px 60px;max-width:none}
+}
+</style>
+</head>
+<body data-all="All">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><b>Dino CRM Handbook</b><span>Internal docs</span></div>
+    <div class="langbar"><a href="../index.html" title="以中文阅读">中文</a></div>
+    <div class="versionbar"><span class="ver" title="Current handbook version: 2026-12 全量刷新">2.0.0</span><a href="../../index.html">Version history</a></div>
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-controls="nav-body" aria-expanded="false">
+      Browse guides
+    </button>
+    <div class="navbody" id="nav-body">
+      <div class="rolebar"><span class="chip on" data-role="All">All</span><span class="chip" data-role="Sales Rep">Sales Rep</span><span class="chip" data-role="Sales Lead">Sales Lead</span><span class="chip" data-role="Admin">Admin</span><span class="chip" data-role="Super Admin">Super Admin</span></div>
+      <div class="searchbox"><input id="q" type="search" placeholder="Search a task, feature or issue…"></div>
+      <div class="navgroup" data-module="Getting Started"><h4>Getting Started</h4><a class="navitem" data-target="G-00" href="#G-00"><span class="nid">G-00</span><span class="t">Getting Started: Sign In, Roles and Common Tasks</span></a></div><div class="navgroup" data-module="Dashboard"><h4>Dashboard</h4><a class="navitem" data-target="D-01" href="#D-01"><span class="nid">D-01</span><span class="t">Review the Dashboard and Conversion Details</span></a></div><div class="navgroup" data-module="Sales"><h4>Sales</h4><a class="navitem" data-target="A-04" href="#A-04"><span class="nid">A-04</span><span class="t">Prepare Calling and Troubleshoot Routes or Agents</span></a><a class="navitem" data-target="S-00" href="#S-00"><span class="nid">S-00</span><span class="t">Use Sales Center and the Quick Work Queue</span></a><a class="navitem" data-target="S-01" href="#S-01"><span class="nid">S-01</span><span class="t">How to Claim a New Lead</span></a><a class="navitem" data-target="S-02" href="#S-02"><span class="nid">S-02</span><span class="t">How to Make an Outbound Call and Log a Call Summary</span></a><a class="navitem" data-target="S-03" href="#S-03"><span class="nid">S-03</span><span class="t">Update Follow-up and Advance the Next Action</span></a><a class="navitem" data-target="S-04" href="#S-04"><span class="nid">S-04</span><span class="t">How to Reassign a Lead or Return It to the Lead Pool</span></a><a class="navitem" data-target="S-05" href="#S-05"><span class="nid">S-05</span><span class="t">How to View Call Records and Recordings</span></a><a class="navitem" data-target="S-06" href="#S-06"><span class="nid">S-06</span><span class="t">Review Team Monitoring and First-Contact Output</span></a><a class="navitem" data-target="S-07" href="#S-07"><span class="nid">S-07</span><span class="t">Review CC Activity and Risk Levels</span></a><a class="navitem" data-target="S-08" href="#S-08"><span class="nid">S-08</span><span class="t">Configure Monthly GMV Targets and Leave</span></a></div><div class="navgroup" data-module="Marketing"><h4>Marketing</h4><a class="navitem" data-target="M-00" href="#M-00"><span class="nid">M-00</span><span class="t">Marketing Center Configuration Overview</span></a><a class="navitem" data-target="M-01" href="#M-01"><span class="nid">M-01</span><span class="t">Add and Maintain Channels</span></a><a class="navitem" data-target="M-02" href="#M-02"><span class="nid">M-02</span><span class="t">Query Sellable SKUs</span></a><a class="navitem" data-target="M-03" href="#M-03"><span class="nid">M-03</span><span class="t">Configure Channel SKU Associations and Price Rules</span></a><a class="navitem" data-target="M-04" href="#M-04"><span class="nid">M-04</span><span class="t">Create Landing Pages and Get Campaign Links</span></a><a class="navitem" data-target="M-05" href="#M-05"><span class="nid">M-05</span><span class="t">Configure Landing Page Skins</span></a><a class="navitem" data-target="M-06" href="#M-06"><span class="nid">M-06</span><span class="t">Create and Manage Short Links</span></a><a class="navitem" data-target="M-07" href="#M-07"><span class="nid">M-07</span><span class="t">Create a Personal Payment Link</span></a><a class="navitem" data-target="M-08" href="#M-08"><span class="nid">M-08</span><span class="t">Create and Manage General Payment Links</span></a><a class="navitem" data-target="M-09" href="#M-09"><span class="nid">M-09</span><span class="t">Configure Account Hints on the Payment Confirmation Page</span></a><a class="navitem" data-target="M-10" href="#M-10"><span class="nid">M-10</span><span class="t">Maintain Referral Relationships and Reward Results</span></a><a class="navitem" data-target="M-11" href="#M-11"><span class="nid">M-11</span><span class="t">Register and Review Social Recommendations</span></a></div><div class="navgroup" data-module="Users &amp; Orders"><h4>Users &amp; Orders</h4><a class="navitem" data-target="O-01" href="#O-01"><span class="nid">O-01</span><span class="t">Search Orders, Verify Payments and Export</span></a><a class="navitem" data-target="O-02" href="#O-02"><span class="nid">O-02</span><span class="t">Use Payment Monitoring to Locate Payment Issues</span></a><a class="navitem" data-target="U-00" href="#U-00"><span class="nid">U-00</span><span class="t">Users and Orders Overview</span></a><a class="navitem" data-target="U-01" href="#U-01"><span class="nid">U-01</span><span class="t">Find Users, Claim Leads and Resolve User Issues</span></a></div><div class="navgroup" data-module="System Admin"><h4>System Admin</h4><a class="navitem" data-target="A-01" href="#A-01"><span class="nid">A-01</span><span class="t">Configure Organization, Roles and Permissions</span></a><a class="navitem" data-target="A-02" href="#A-02"><span class="nid">A-02</span><span class="t">Configure Lead Assignment, Recycling and Freezing</span></a><a class="navitem" data-target="A-03" href="#A-03"><span class="nid">A-03</span><span class="t">Understand Permissions, Data Scope and Sensitive Actions</span></a><a class="navitem" data-target="A-05" href="#A-05"><span class="nid">A-05</span><span class="t">Querying the System Configuration Audit Log</span></a><a class="navitem" data-target="A-06" href="#A-06"><span class="nid">A-06</span><span class="t">Manage Member Accounts, Organizations and Roles</span></a><a class="navitem" data-target="A-07" href="#A-07"><span class="nid">A-07</span><span class="t">Manage the Calling Number Pool and Connection Rate</span></a></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="hero">
+      <h1>Dino CRM Handbook</h1>
+      <p>Find guidance by task and role. Frontline teams can follow the steps as written; admins and super admins can switch the role filter to see configuration guides.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>34</b><span>guides</span></div>
+      <div class="stat"><b>6</b><span>modules</span></div>
+      <div class="stat"><b>2.0.0</b><span>current version</span></div>
+    </div>
+    <div class="quickgrid"><a class="quickcard" data-quick-module="Getting Started" href="#G-00"><strong>Getting Started</strong><span>1 guides</span></a><a class="quickcard" data-quick-module="Dashboard" href="#D-01"><strong>Dashboard</strong><span>1 guides</span></a><a class="quickcard" data-quick-module="Sales" href="#A-04"><strong>Sales</strong><span>10 guides</span></a><a class="quickcard" data-quick-module="Marketing" href="#M-00"><strong>Marketing</strong><span>12 guides</span></a><a class="quickcard" data-quick-module="Users &amp; Orders" href="#O-01"><strong>Users &amp; Orders</strong><span>4 guides</span></a><a class="quickcard" data-quick-module="System Admin" href="#A-01"><strong>System Admin</strong><span>6 guides</span></a></div>
+    <p class="empty-tip" id="empty-tip">No guides match the current filter. Try another role or a different keyword.</p>
+    <article id="G-00" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Getting Started"><div class="arthead"><span class="nid">G-00</span><h2>Getting Started: Sign In, Roles and Common Tasks</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Sign in to CRM, confirm your role and business-line scope, and find the guide for your task.</p><h3>Sign in</h3>
+<ol><li>Open CRM.</li><li>Sign in with an <code>@dinoai.ai</code> company email and the email verification code.</li><li>Confirm the account, language and visible left menu.</li><li>Menus and data are limited to the role and authorized business lines.</li></ol>
+<h3>Current modules</h3>
+<table><thead><tr><th>Module</th><th>Main pages</th></tr></thead><tbody><tr><td>Dashboard</td><td>Conversion Overview, Sales Follow-up, Payment Result, Conversion Detail</td></tr><tr><td>User Management</td><td>User Center, lead claim, user profile and membership actions</td></tr><tr><td>Order Management</td><td>Order Center, Payment Monitoring</td></tr><tr><td>Sales Management</td><td>Sales Center, Team Monitoring, CC Activity Dashboard, GMV Targets &amp; Leave</td></tr><tr><td>Marketing Center</td><td>Channels, SKUs, Price Plans, Landing Pages, Skins, Short Links, Payment Links, Referral Relationships, Social Recommendations</td></tr><tr><td>System Management</td><td>Organization, Member Accounts, Roles &amp; Permissions, Audit Log, Number Pool</td></tr></tbody></table>
+<h3>Choose a reading path</h3>
+<table><thead><tr><th>Task</th><th>Recommended reading</th></tr></thead><tbody><tr><td>Claim, call, follow up and return leads</td><td>S-00 → S-01 → S-02 → S-03 → S-04 → S-05</td></tr><tr><td>Review team first-contact output</td><td>S-06 → D-01</td></tr><tr><td>Identify activity or consistency risk</td><td>S-07</td></tr><tr><td>Configure monthly GMV targets and leave</td><td>S-08</td></tr><tr><td>Configure channels, pricing, landing pages and skins</td><td>M-00 → M-01 → M-02 → M-03 → M-04 → M-05</td></tr><tr><td>Configure short links, payment links and account hints</td><td>M-06 → M-07 → M-08 → M-09</td></tr><tr><td>Referrals, social recommendations and rewards</td><td>M-10 → M-11</td></tr><tr><td>Troubleshoot users, orders or payment failures</td><td>U-00 → U-01 → O-01 → O-02</td></tr><tr><td>Configure permissions, assignment, members and number pool</td><td>A-01 → A-02 → A-06 → A-05 → A-07</td></tr></tbody></table>
+<h3>First checks after opening a page</h3>
+<ul><li><strong>Menu missing</strong>: check whether the role includes the module.</li><li><strong>Menu visible but list empty</strong>: check business line, organization scope, filters and whether Query was clicked.</li><li><strong>Action missing</strong>: the account usually lacks the action, data-scope or export permission.</li><li><strong>User visible but phone or export unavailable</strong>: these are separately authorized.</li><li><strong>Copying a page URL does not bypass permissions</strong>: the recipient sees only their own authorized data.</li></ul>
+<h3>Sensitive operations</h3>
+<p>Phone numbers, verification codes, order details, recordings, exports and bulk actions are sensitive or high-risk. Confirm the user, reason and scope first, and do not share full information in chats or screenshots.</p>
+<h3>Using this handbook</h3>
+<ul><li>Role filters at the top hide irrelevant guides.</li><li>Search finds task names, fields and issues.</li><li>The sidebar switches Chinese/English and opens version history.</li></ul><p class="updated">Last updated 2026-12-23</p></article><article id="D-01" data-roles="Sales Lead|Admin|Super Admin" data-module="Dashboard"><div class="arthead"><span class="nid">D-01</span><h2>Review the Dashboard and Conversion Details</h2></div><div class="badges"><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Review the six-stage funnel, follow-up conversion, payment outcome and drill-down details by business line, current CC and registration date.</p><h3>Page and filters</h3>
+<p>Entry: <strong>Dashboard (管理看板)</strong>.</p>
+<p>Three tabs are available:</p>
+<table><thead><tr><th>Tab</th><th>Content</th></tr></thead><tbody><tr><td>Conversion Overview (转化总览)</td><td>Registration-cohort funnel, follow-up conversion and detail table</td></tr><tr><td>Sales Follow-up (销售跟进)</td><td>Outbound calls, appointments and follow-up</td></tr><tr><td>Payment Result (支付结果)</td><td>Paid users, revenue and AOV</td></tr></tbody></table>
+<p>The default filter order is <strong>Business Line → Current CC → Registration Date</strong>. Registration date fixes one cohort; later outcomes are counted through the current time. The business-line time zone and <strong>Metric Definitions (统计口径)</strong> appear at the top right.</p>
+<h3>Conversion overview</h3>
+<p>The six stages are <strong>Leads incl. paid → Called → Connected → Booked → Trial Completed → Paid</strong>. A user may skip stages, so counts need not decrease at every step. Trial completion comes from course records and is separate from sales-booked attendance.</p>
+<p><code>Lead-to-Paid Rate (L2S) = Paid users ÷ Leads</code>.</p>
+<table><thead><tr><th>Follow-up metric</th><th>Formula</th></tr></thead><tbody><tr><td>Lead Connect Rate</td><td>Connected users ÷ Leads</td></tr><tr><td>Lead Appointment Rate</td><td>Booked users ÷ Leads</td></tr><tr><td>Lead Trial Completion Rate</td><td>Trial-completed users ÷ Leads</td></tr><tr><td>Connected-Paid Rate</td><td>Users both connected and paid ÷ Connected users</td></tr><tr><td>Appointment-Paid Rate</td><td>Users both booked and paid ÷ Booked users</td></tr></tbody></table>
+<p>Open the <strong>Metric Definitions</strong> icon on a card or column to see numerator, denominator, time field, deduplication and zero rule.</p>
+<h3>Conversion details</h3>
+<ol><li>Under <strong>First group by (先按)</strong>, choose Registration Date, Current CC or Advertising.</li><li>Under <strong>Then group by (再按)</strong>, choose None, Current CC or Advertising.</li><li>Use the sort control beside a metric to change its order.</li><li>Click <strong>Download Details (下载明细)</strong> to export the current breakdown.</li></ol>
+<p>The table shows each stage count, L2S, paid amount by currency and AOV. Amount is the valid paid value for this cohort through the current time, not revenue on the registration day.</p>
+<h3>Rules and exceptions</h3>
+<ul><li>Stages deduplicate by user; percentages show one decimal.</li><li>A zero denominator displays “—”, never 0%.</li><li>Currency follows the business line and is never combined across currencies.</li><li>The page shows the last update time. If data fails, verify filters and permissions before retrying.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/D-01-dashboard.png" alt="Dashboard Conversion Overview" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="A-04" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Sales"><div class="arthead"><span class="nid">A-04</span><h2>Prepare Calling and Troubleshoot Routes or Agents</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Confirm agent binding, business line, number pool and network before calling, then troubleshoot by symptom.</p><h3>Before calling</h3>
+<ol><li>The account is enabled with the required position in the business line.</li><li>A usable outbound agent is bound.</li><li>The lead or target has a callable number.</li><li>The business line's provider, route and number pool are healthy.</li><li>The phone bar is signed in, using web mode where required.</li><li>Browser networking is stable.</li><li>Start from <strong>Dial (拨号)</strong> in the CRM row; do not type a number manually.</li></ol>
+<p>Manage numbers, providers, routes and business lines in A-07.</p>
+<h3>Common issues</h3>
+<table><thead><tr><th>Symptom</th><th>Check first</th><th>Action</th></tr></thead><tbody><tr><td>No Dial button</td><td>Position, calling binding, number and permission</td><td>Ask admin to verify</td></tr><tr><td>Phone bar offline</td><td>Sign-in, agent state and mode</td><td>Sign in again with the correct mode</td></tr><tr><td>Panel will not open</td><td>Network, browser and route</td><td>Use stable network and record time/business line</td></tr><tr><td>Low connection rate</td><td>Route, caller ID and number history</td><td>Compare in Number Pool and report</td></tr><tr><td>Recording syncing after hang-up</td><td>Provider sync delay</td><td>Refresh later; record time/provider if it persists</td></tr><tr><td>Number or route unavailable</td><td>Number status and business line</td><td>Check A-07</td></tr></tbody></table>
+<h3>After a call</h3>
+<ol><li>Return to CRM and complete the follow-up.</li><li>Verify outcome, duration, recording and transcript in Call Records.</li><li>Update the customer stage and next reminder.</li></ol>
+<h3>Report with</h3>
+<p>Business line, account, time, user ID, start time, symptom, provider/route and connection/recording status. Do not share full phone numbers, credentials or external recording URLs.</p>
+<h3>Related pages</h3>
+<ul><li>Calling: S-02</li><li>Call Records: S-05</li><li>Member binding: A-06</li><li>Number Pool: A-07</li></ul><p class="updated">Last updated 2026-12-23</p></article><article id="S-00" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Sales"><div class="arthead"><span class="nid">S-00</span><h2>Use Sales Center and the Quick Work Queue</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Review today&#x27;s progress and manage leads in Lead Pool, My Follow-ups, Paid and Call Records using quick filters and row actions.</p><h3>Page structure</h3>
+<p>Entry: <strong>Sales Management (销售管理) → Sales Center (销售中心)</strong>.</p>
+<p>The page has four tabs:</p>
+<table><thead><tr><th>Tab</th><th>Content</th><th>Common actions</th></tr></thead><tbody><tr><td>Lead Pool (公海)</td><td>Leads waiting to be claimed</td><td>Claim, import, bulk assign</td></tr><tr><td>My Follow-ups (我的跟进)</td><td>Leads currently owned by you</td><td>Dial, follow up, reassign, return, freeze</td></tr><tr><td>Paid (已付费)</td><td>Paid users</td><td>Dial, renewal follow-up, personal payment link</td></tr><tr><td>Call Records (通话记录)</td><td>Calls, recordings and transcripts</td><td>Play, download, verify follow-up</td></tr></tbody></table>
+<p>Top-right <strong>Appointment Calendar (预约日历)</strong> shows scheduled appointments by sales rep. Authorized Sales Leads can also open Team Monitoring, CC Activity and GMV Targets &amp; Leave.</p>
+<p>The top bar shows today's progress: assigned, dial rate, connection rate, booking rate, talk time, deals and GMV. Click the question mark for a metric' definition.</p>
+<h3>My Follow-ups: choose priority first</h3>
+<table><thead><tr><th>Quick filter</th><th>Meaning</th></tr></thead><tbody><tr><td>All</td><td>All active leads currently owned by you</td></tr><tr><td>Trial Completed · Awaiting Payment</td><td>Trial completed without a valid payment</td></tr><tr><td>Trial Not Completed · Follow Up</td><td>Booked but the trial is not completed</td></tr><tr><td>Today's Appointment · Awaiting Class</td><td>Appointment scheduled today</td></tr><tr><td>Missed Appointment · Reschedule</td><td>Appointment time passed without attendance</td></tr><tr><td>Today's High-intent Registration · Uncontacted</td><td>Registered or first owned by you today, not yet connected</td></tr><tr><td>Connected · Not Booked</td><td>Connected but not yet booked</td></tr><tr><td>Historical Uncontacted</td><td>Older leads without a first successful contact</td></tr></tbody></table>
+<p>Select a filter before adding search or other conditions. <strong>Refresh Quick Filters (刷新快捷筛选)</strong> reloads counts.</p>
+<h3>Search, filters and import</h3>
+<p>Basic filters are: phone/user ID/name, user status, follow-up stage, registration date and date range. Expand <strong>Advanced Filters (高级筛选)</strong> for organization, purchase intent, first/current CC, ad channel/campaign/ad set/ad, source, appointment, call counts and freeze status.</p>
+<p>The toolbar provides <strong>Query, Import, Export, Assignment &amp; Recycle Settings, Reset</strong>. Selected rows enable <strong>Bulk Assign</strong> and <strong>Bulk Return to Pool</strong> when permitted.</p>
+<p>The lead-import template uses <code>Phone Number</code>, <code>Phone Country Code</code>, <code>Channel Code</code>, <code>FOLLOW Remark</code> and optional <code>CC Email</code>. A unique matching enabled CC in the business line receives the lead directly; otherwise the normal assignment rule applies. Duplicate phone numbers are skipped.</p>
+<h3>List and custom columns</h3>
+<p>Default columns emphasize user ID, student name, purchase intent, user status, consultation booking, appointment time, follow-up stage, appointment call, sales appointment time, freeze status/time/release and Actions.</p>
+<p>Use <strong>Custom Columns (自定义列)</strong> to show other configurable fields without changing the underlying data.</p>
+<h3>Row actions</h3>
+<ul><li><strong>Dial (拨号)</strong> starts a call using the account's agent and business-line route.</li><li><strong>More (更多)</strong> exposes state- and permission-dependent actions such as Modify Trial Level, Update Follow-up, Reassign Lead, Add Membership Duration, Maintain Referral Relationship, Register Social Recommendation, New Friend Referral, Create Personal Payment Link and Return to Pool.</li><li>Freeze or Release may appear in My Follow-ups according to permissions and lead state.</li></ul>
+<h3>Notes</h3>
+<ul><li>Refresh after saving to confirm follow-up, assignment, transfer, return or freeze results.</li><li>Lead Pool uses the shared business-line pool; a lead already owned by another CC cannot be claimed again.</li><li>Leave, disabled accounts and assignment rules affect new assignments; they do not automatically reassign existing customers.</li><li>Phone numbers, recordings and exports are sensitive.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-00-myfollow.png" alt="Sales Center quick filters" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="S-01" data-roles="Sales Rep|Sales Lead" data-module="Sales"><div class="arthead"><span class="nid">S-01</span><h2>How to Claim a New Lead</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span></div><p class="artsum">Claim a lead pending follow-up from the Lead Pool tab in the Sales Center.</p><h3>Steps</h3>
+<ol><li>Entry: Sales Management (销售管理) → Sales Center (销售中心) → <strong>Lead Pool (公海)</strong> tab.</li><li>Use filters to narrow the scope (business line, purchase intent, age group, channel source, etc.), or search directly by phone number / user ID / name.</li><li>Click <strong>Claim &amp; Follow up (领取跟进)</strong> on the target row.</li><li>Check My Follow-ups (我的跟进) to confirm the customer is now assigned to you.</li></ol>
+<h3>How leads enter the Lead Pool</h3>
+<ul><li>Registered users who do not match any assignment weight enter Pending claim (the Lead Pool).</li><li>Leads that have been under follow-up for over 30 days without payment, or that were manually returned, go back to the Lead Pool.</li></ul>
+<h3>Confirm completion</h3>
+<p>The customer appears in My Follow-ups, and the Lead Pool count decreases accordingly.</p>
+<h3>Notes</h3>
+<ul><li>Do not claim customers that are not yours to handle.</li><li>The purchase intent field (Interested / Not interested / Not set) helps you prioritize high-intent leads.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-01-pool.png" alt="Lead Pool tab" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="S-02" data-roles="Sales Rep|Sales Lead" data-module="Sales"><div class="arthead"><span class="nid">S-02</span><h2>How to Make an Outbound Call and Log a Call Summary</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span></div><p class="artsum">Click Dial in the Sales Center to start an outbound call, then complete and save the call summary after hanging up; first-time users must finish phone bar setup.</p><h3>Steps</h3>
+<ol><li>Entry: Sales Management (销售管理) → Sales Center (销售中心) → <strong>My Follow-ups (我的跟进)</strong> (or Paid (已付费)) tab.</li><li>After verifying customer information, click <strong>Dial (拨号)</strong> on the row to start the outbound call.</li><li>After the call ends, complete the call summary and purchase intent, then save.</li><li>Check Call Records (通话记录) to verify.</li></ol>
+<h3>System behavior (original page text)</h3>
+<blockquote class="note">The outbound call system is lightly integrated with the CRM: the agent clicks a number to start the call, fills in the call summary after hanging up, and the system automatically files it into the customer profile and sales follow-up records.</blockquote>
+<h3>Confirm completion</h3>
+<p>The call appears in both Call Records and the customer timeline.</p>
+<h3>Notes</h3>
+<ul><li>Call outcomes are recorded automatically by the system; <strong>an unsaved summary does not mean the call is logged</strong>.</li><li>The system does not support manual phone number entry; outbound calls must be initiated via the in-row <strong>Dial</strong> action.</li></ul>
+<h3>First-time call setup</h3>
+<blockquote class="note">Required once, only for sales reps logging in to the phone bar and making an outbound call for the first time.</blockquote>
+<ol><li>Log in on the phone bar and select the <strong>Web</strong> mode.</li><li>Select <strong>Dynamic Caller ID Plan Matching (动态外显号码方案匹配)</strong> and use the caller ID mapped to the current business line and route.</li></ol><p class="updated">Last updated 2026-12-23</p></article><article id="S-03" data-roles="Sales Rep|Sales Lead" data-module="Sales"><div class="arthead"><span class="nid">S-03</span><h2>Update Follow-up and Advance the Next Action</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span></div><p class="artsum">Enter follow-up from My Follow-ups with a quick filter, record feedback and next action, and handle automatic reminders.</p><h3>Steps</h3>
+<ol><li>Open <strong>Sales Management (销售管理) → Sales Center → My Follow-ups (我的跟进)</strong>.</li><li>Choose a quick filter, such as Today's High-intent Registration or Missed Appointment, or search by phone, user ID or name.</li><li>Use <strong>Dial (拨号)</strong>, the user ID or <strong>More → Update Follow-up (更新跟进)</strong>.</li><li>Enter customer feedback, purchase intent, the next action and the next contact time.</li><li>Save and refresh to confirm the follow-up stage and latest record.</li></ol>
+<h3>Using follow-up stages</h3>
+<p>The stage answers “what happens next”: Uncontacted, Connected–Awaiting Booking, Missed Appointment, Trial Not Completed, Attended, Paused or Consultation Completed. Use the stage that matches a real business outcome:</p>
+<ul><li>No answer does not mean connected.</li><li>A booking records the user appointment and sales confirmation time.</li><li>Trial completion follows course records or consultation results.</li><li>Pausing keeps the reason and still allows later reactivation under lead rules.</li></ul>
+<h3>Automatic follow-up and notifications</h3>
+<p>Assignment, booking, calls, course entry, course completion and payment-link events create automatic follow-ups or reminders. Notifications sort unread first and newest first. Opening one should prompt a check of the lead's current state.</p>
+<p>A reminder does not mean the follow-up is complete. A stage advances only after a real conversation, saved follow-up or new booking/payment fact.</p>
+<h3>More menu</h3>
+<p>Depending on status and permission, <strong>More</strong> may include Modify Trial Level, Update Follow-up, Reassign Lead, Add Membership Duration, Maintain Referral Relationship, Register Social Recommendation, New Friend Referral, Create Personal Payment Link and Return to Pool. Freeze or Release may also appear.</p>
+<h3>Confirm completion</h3>
+<ul><li>Stage, latest follow-up, appointment and next reminder are updated.</li><li>The customer timeline contains the saved follow-up.</li><li>If saving fails, keep the entered content and follow the error before retrying.</li></ul>
+<h3>Notes</h3>
+<ul><li>Write context, resistance and next action so the next colleague does not need to repeat the discovery.</li><li><strong>Add Membership Duration</strong> is not a referral reward. Rewards follow M-10 and M-11.</li><li>Reassignment, freeze, return and sensitive fields appear only with permission.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-00-myfollow.png" alt="My Follow-ups quick filters" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="S-04" data-roles="Sales Lead|Super Admin" data-module="Sales"><div class="arthead"><span class="nid">S-04</span><h2>How to Reassign a Lead or Return It to the Lead Pool</h2></div><div class="badges"><span class="badge">Sales Lead</span><span class="badge adm">Super Admin</span></div><p class="artsum">Sales leads can hand over leads via More → Reassign lead in My Follow-ups; returning a lead to the Lead Pool requires a reason.</p><h3>Steps</h3>
+<ol><li>Entry: Sales Management (销售管理) → Sales Center (销售中心) → <strong>My Follow-ups (我的跟进)</strong> tab.</li><li><strong>Reassign (重新分配)</strong>: click <strong>More (更多) → Reassign lead (重新分配线索)</strong>, select the new sales rep, and confirm.</li><li><strong>Return to Lead Pool (退回公海)</strong>: choose Return in the More menu, fill in the return reason, and confirm.</li></ol>
+<h3>Confirm completion</h3>
+<p>The timeline shows the handover or return record; the transferred lead disappears from My Follow-ups.</p>
+<h3>Notes</h3>
+<ul><li>The return reason must be written clearly; after a return, the lead must be claimed manually again.</li><li>Team leads can view and reassign follow-up leads of <strong>all sales reps in their team (within their business line scope)</strong>; regular sales reps have no reassignment permission.</li><li>The in-row menu for Paid users has no Return to Lead Pool option.</li><li>Leads unpaid for more than 30 days are auto-reclaimed by the system; no manual action is needed.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-00-myfollow.png" alt="My Follow-ups tab" loading="lazy"></p><p class="updated">Last updated 2026-11-10</p></article><article id="S-05" data-roles="Sales Rep|Sales Lead" data-module="Sales"><div class="arthead"><span class="nid">S-05</span><h2>How to View Call Records and Recordings</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span></div><p class="artsum">Review outbound call records by customer or call outcome in the Call Records tab of the Sales Center, with playback of recordings and transcript download.</p><h3>Steps</h3>
+<ol><li>Entry: Sales Management (销售管理) → Sales Center (销售中心) → <strong>Call Records (通话记录)</strong> tab.</li><li>Search by user ID / name / login account, or filter by business line, <strong>call outcome</strong>, outbound call agent email, and time range.</li><li>Verify: call start time, user ID, name, phone number, call outcome, duration, Recording (录音), Transcript (文字稿), and follow-up record for this call.</li><li>For calls marked Connected (已接通), click <strong>Play recording (播放录音)</strong>; where a transcript exists, click <strong>Download transcript (下载文字稿)</strong>.</li></ol>
+<h3>Field notes</h3>
+<ul><li><strong>Call outcome</strong>: Connected (已接通) / No answer (无人接听), etc.</li><li><strong>Recording</strong>: shows Play recording or Syncing (recordings of recently ended calls need time to sync).</li><li><strong>Transcript</strong>: shows Download transcript or Recording not yet available.</li></ul>
+<h3>Confirm completion</h3>
+<p>You can locate the target call and decide the next step.</p>
+<h3>Notes</h3>
+<ul><li>Recordings of calls that just ended may show Syncing; refresh later.</li><li>Regular sales reps can usually view only their own call records.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-05-callrecords.png" alt="Call Records tab" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="S-06" data-roles="Sales Lead|Admin|Super Admin" data-module="Sales"><div class="arthead"><span class="nid">S-06</span><h2>Review Team Monitoring and First-Contact Output</h2></div><div class="badges"><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Review first-contact acceptance, first outbound, first connection and per-CC output by business line, first-contact CC and date.</p><h3>Entry and filters</h3>
+<p>Entry: <strong>Sales Management (销售管理) → Team Monitoring (团队监控)</strong>.</p>
+<p>Filters are <strong>Business Line → First-contact CC → Date Type → Start → End</strong>. Click <strong>Apply Filters (应用筛选)</strong>, <strong>Reset Filters (重置筛选)</strong> or <strong>Export Current View (导出当前视图)</strong>. Export uses the authorized filtered result, not just the current page.</p>
+<p>First-contact acceptance, first outbound and first connection deduplicate by Lead ID.</p>
+<h3>Top metrics</h3>
+<ul><li><strong>First-contact Acceptance</strong>: leads with a first-contact CC.</li><li><strong>First-contact Coverage</strong>: acceptance ÷ leads in scope.</li><li><strong>Outbound Calls</strong>: call records for the first-contact set.</li><li><strong>Connected Calls</strong>: truly connected records in the same set.</li></ul>
+<p>Open the <strong>Definition (口径)</strong> badge on each card for numerator, denominator, date field, deduplication and scope.</p>
+<h3>CC output and details</h3>
+<p>Columns are:</p>
+<p><code>First-contact CC → Accepted Leads → First-outbound Leads → First-outbound Coverage → First-connected Leads → First-connected Coverage → Outbound Calls → Connected Calls</code></p>
+<p>The <strong>Calls and Connections (外呼与接通)</strong> summary shows overall first-outbound and first-connected leads and coverage. First outbound includes any call result; first connection requires a real connection.</p>
+<h3>Export and exceptions</h3>
+<ul><li>Cards and rows are summaries and do not navigate to Sales Center.</li><li>A zero denominator displays “—”.</li><li>Missing historical events display <strong>Historical Unknown</strong>; do not infer from the current CC.</li><li>If call data is still syncing, the last valid result and update time remain visible.</li><li>Departed or renamed CCs retain their historical name and ID snapshot.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-06-team-monitor.png" alt="Team Monitoring" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="S-07" data-roles="Sales Lead|Admin|Super Admin" data-module="Sales"><div class="arthead"><span class="nid">S-07</span><h2>Review CC Activity and Risk Levels</h2></div><div class="badges"><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Review recent sales activity, consistency and high-risk CC share by business line, team and reporting period.</p><h3>Entry and filters</h3>
+<p>Entry: <strong>Sales Management (销售管理) → CC Activity Dashboard (CC 活跃度看板)</strong>.</p>
+<p>The filter order is <strong>Business Line → Sales Team → Reporting Period</strong>. The default period is the last 7 complete calendar days. Results are limited by the account's authorized business lines and teams.</p>
+<ol><li>Select a business line and sales team.</li><li>Select the reporting period.</li><li>Click <strong>Query (查询)</strong>.</li><li>Click <strong>Export Excel (导出 Excel)</strong> when you need a copy of the current filtered result.</li><li>Click <strong>Rule Settings (规则设置)</strong> to review the recent-activity window, consistency levels and risk thresholds.</li></ol>
+<h3>Reading the dashboard</h3>
+<table><thead><tr><th>Metric</th><th>Meaning</th></tr></thead><tbody><tr><td>Recent Sales Activity Rate</td><td>Active CCs with at least one deal day in the recent window ÷ valid CCs</td></tr><tr><td>Sales Consistency</td><td>Valid CCs whose average deal interval is within the current “Good” limit ÷ valid CCs</td></tr><tr><td>High-risk CC Share</td><td>Valid CCs whose consecutive no-deal days reach the current high-risk threshold ÷ valid CCs</td></tr></tbody></table>
+<p>A valid deal is a successful payment that has not been cancelled or fully refunded. Multiple deals by the same CC on one business day count as one deal day. Average deal interval = valid days ÷ deal days.</p>
+<p>The detail view shows the latest deal date, consecutive no-deal days, average deal interval, consistency level and daily deal marks. CCs on break are visible but excluded from the denominator.</p>
+<h3>Risk levels</h3>
+<p>The page shows Healthy, Early Warning, At Risk and High Risk with the applicable suggested action. Suggested actions are prompts only; they do not create tasks or change lead ownership.</p>
+<h3>Common cases</h3>
+<ul><li>“Data for this period has not been published (该周期数据尚未发布)” means the period snapshot is not ready.</li><li>A zero denominator is shown as “—”, never 0%.</li><li>A CC marked “On Break (休息)” does not participate in continuity metrics.</li><li>If Export is unavailable, the account does not have access for the current range.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-07-activity.png" alt="CC Activity Dashboard" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="S-08" data-roles="Admin|Super Admin" data-module="Sales"><div class="arthead"><span class="nid">S-08</span><h2>Configure Monthly GMV Targets and Leave</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Maintain business-line and CC monthly GMV targets and leave dates, with immediate impact on new lead-assignment eligibility.</p><h3>Entry and page layout</h3>
+<p>Entry: <strong>Sales Management (销售管理) → GMV Targets &amp; Leave (GMV目标与休假)</strong>.</p>
+<p>The page header shows <strong>Business Line → Month → Currency → Configuration Status</strong>. Currency comes from the business line and is read-only; different business lines and currencies are never combined.</p>
+<table><thead><tr><th>Tab</th><th>Purpose</th></tr></thead><tbody><tr><td>Current Month Target (本月目标)</td><td>Set the business-line monthly GMV target and review the target gap and coverage</td></tr><tr><td>CC Monthly Target (CC本月目标)</td><td>Maintain a monthly GMV target for each valid CC in the authorized scope</td></tr><tr><td>Leave Configuration (休假配置)</td><td>Add or cancel leave dates for CCs</td></tr></tbody></table>
+<h3>Configure the business-line target</h3>
+<ol><li>Select the business line and month.</li><li>Review the current version, total GMV target and status.</li><li>Click <strong>Adjust Configuration (调整配置)</strong> to create a new version and enter the target.</li><li>Check <strong>CC Target Total (CC目标合计)</strong>, <strong>Target Gap (目标差额)</strong> and <strong>CC Target Coverage (CC目标覆盖率)</strong> before publishing.</li></ol>
+<p>The business-line target and CC targets are independent. Changing either does not rewrite the other. The formula is <code>Target Gap = Business-line GMV Target - CC Target Total</code>; the gap is for reconciliation only and is never allocated automatically.</p>
+<h3>Configure CC targets and leave</h3>
+<ul><li>In <strong>CC Monthly Target</strong>, set targets individually or in bulk for the current filtered CCs. Test and disabled accounts are excluded.</li><li>In <strong>Leave Configuration</strong>, select one or more CCs, click <strong>Register Leave (登记休假)</strong> or <strong>Cancel Leave (取消休假)</strong>, then choose dates and a leave reason.</li><li>Leave affects eligibility to receive new leads on those dates. Automatic assignment skips CCs on leave, and manual or bulk assignment also rejects them. Existing customers, lead ownership and tasks are not recycled or reassigned.</li><li>Leave never changes or prorates a GMV target.</li></ul>
+<h3>Common cases</h3>
+<ul><li>Historical dates and months are read-only.</li><li>One CC's leave periods cannot overlap; a period containing a historical date is locked as a whole.</li><li>The page warns when targets do not cover every CC or when CC targets do not equal the business-line target, but never adjusts values automatically.</li><li>To change an effective version, create a new version; the original remains available for audit.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/S-08-gmv-target.png" alt="GMV Targets and Leave" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-00" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-00</span><h2>Marketing Center Configuration Overview</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Marketing Center covers attribution, sales setup, payment entries and referral rewards; use its pages in the order that matches your goal.</p><h3>Capability groups</h3>
+<table><thead><tr><th>Group</th><th>Pages</th><th>Purpose</th></tr></thead><tbody><tr><td>Acquisition and products</td><td>M-01 Channels → M-02 SKUs → M-03 Channel SKU Plans</td><td>Create channels, inspect saleable products and configure channel pricing</td></tr><tr><td>Landing pages</td><td>M-04 Landing Pages → M-05 Skins</td><td>Choose page type, channel, product, promotion and page style</td></tr><tr><td>Links and payment entries</td><td>M-06 Short Links → M-07 Personal Payment Links → M-08 General Payment Links → M-09 Account Hints</td><td>Create traceable links, send payment entries and configure success-page hints</td></tr><tr><td>Referral growth</td><td>M-10 Referral Relationships → M-11 Social Recommendations</td><td>Bind referrals, review social content and issue event-based rewards</td></tr></tbody></table>
+<h3>Main flows</h3>
+<p><code>Channel → Channel SKU Price Plan → Landing Page / Payment Link → Registration or Payment → User Center / Sales Center / Orders</code></p>
+<p>Referral growth uses one unified record: <code>Bind relationship → First lesson / first purchase / social review event → Benefit decision and issue → Issue log</code>.</p>
+<h3>Before you start</h3>
+<ul><li>Confirm access to the target business line and the required configuration permission.</li><li>Products must already be published in the product system; Marketing Center only queries SKUs.</li><li>Before changing a channel, price, page or link, check whether a campaign, material or customer already uses it.</li><li>Payments and referral rewards affect orders and benefits. Verify business line, user, SKU, validity and reward status before saving.</li></ul><p class="updated">Last updated 2026-12-23</p></article><article id="M-01" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-01</span><h2>Add and Maintain Channels</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Maintain channel types for business lines first, then create specific Sales, KOL, Meta, Google and other channels; channel codes are system-generated.</p><h3>Steps</h3>
+<ol><li>Entry: Marketing Center (营销中心) → <strong>Channel Management (渠道管理)</strong>.</li><li>Click <strong>+ New Channel</strong> and fill in the channel name, then select the business line and channel type.</li><li>The system generates a <strong>Channel Code (渠道码)</strong> such as <code>KR-HG001-T562FX</code>, composed of the business line, channel type and sequence. Click to copy it.</li><li>To make changes, click <strong>Edit (编辑)</strong> in the row.</li></ol>
+<h3>Field Reference</h3>
+<table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Channel Name</td><td>Business naming (e.g. Double 11.11, JP_KOL_koume_asobi)</td></tr><tr><td>Channel Code</td><td>System-generated, globally unique, used for landing page and order attribution</td></tr><tr><td>Channel Type</td><td>Sales / KOL / ad platform, etc.; types must be maintained first</td></tr><tr><td>Business Line</td><td>Korea, Japan, Vietnam, Saudi Arabia, etc.</td></tr><tr><td>Landing Pages Created</td><td>Number of landing pages created under this channel</td></tr></tbody></table>
+<h3>Completion Check</h3>
+<p>The new channel appears in the list and its channel code can be copied; filters (channel name/channel code, business line, channel type, ad platform) are available.</p>
+<h3>Notes</h3>
+<ul><li>Channels are the root of attribution: landing pages (M-04), SKU associations (M-03), and orders (O-01) all attach to the channel code.</li><li>One channel maintains one set of association rules (see M-03).</li></ul>
+<h3>Screenshots</h3>
+<p><img src="../images/M-01-channels.png" alt="Channel Management" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-02" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-02</span><h2>Query Sellable SKUs</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">SKUs are maintained centrally by the product system; the Marketing Center is only used to query and select existing products.</p><h3>Steps</h3>
+<ol><li>Entry: Marketing Center (营销中心) → <strong>SKU Management (SKU 管理)</strong>.</li><li>Search by Product Code / Package Name, or filter by business line and selling status.</li><li>Columns are Business Line, Package Name, SKU Type, Product Code, Original Price, Validity, Display Strategy and Status.</li></ol>
+<h3>Field Reference</h3>
+<ul><li>A <strong>Product Code</strong> usually combines sales surface, business-line code, membership level and duration, such as <code>web-th-pro-1y</code>.</li><li><strong>SKU Type</strong> distinguishes membership plans and sale types; package detail follows the product system.</li><li><strong>Validity</strong> shows durations such as 1W / 1M / 1Y.</li><li><strong>Display Strategy</strong> and <strong>Status</strong> determine recommendation and saleability.</li><li>Original price uses the business line's local currency; amounts are not combined across business lines.</li></ul>
+<h3>Completion Check</h3>
+<p>You can find the target SKU with its original price and validity period, for use in later channel association (M-03) and landing page configuration (M-04).</p>
+<h3>Notes</h3>
+<ul><li>The Marketing Center <strong>cannot add or modify SKUs</strong>; product changes must go through the product system.</li></ul>
+<h3>Screenshots</h3>
+<p><img src="../images/M-02-sku.png" alt="SKU Management" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-03" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-03</span><h2>Configure Channel SKU Associations and Price Rules</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Each channel maintains one set of association rules; view selling rules and payable amounts for each SKU in one row, with discount or instant-reduction options.</p><h3>Configuration Rules (page text)</h3>
+<blockquote class="note">One channel corresponds to one set of association rules; existing rules can be edited and history can be viewed. SKUs within a plan cannot be duplicated; each SKU can be sold at the original price, at a discount, or with an instant reduction. <strong>The discounted price must not be lower than 60% of the original price.</strong></blockquote>
+<h3>Steps</h3>
+<ol><li>Entry: Marketing Center (营销中心) → <strong>Channel SKU Pricing Plan (渠道 SKU 价格方案)</strong>; the page title is Channel SKU Associations (渠道 SKU 关联).</li><li>Click <strong>+ New Association</strong> and select a channel (one rule set per channel).</li><li>Select products from existing SKUs (M-02) and set the selling method: original price / discount / instant reduction.</li><li>Optionally configure a <strong>Promo Code</strong> (when not configured, it shows "No discount, not generated").</li><li>Set the validity period; editing existing rules keeps history records ("History" in the row).</li></ol>
+<h3>Field Reference</h3>
+<table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>SKU and Selling Rules</td><td>SKU, level, product code, selling rule, payable amount</td></tr><tr><td>Promo Code</td><td>The promo code for this channel</td></tr><tr><td>Validity Period</td><td>Effective interval of the association</td></tr><tr><td>Landing Pages Bound</td><td>Number of landing pages created under this plan</td></tr><tr><td>Status</td><td>Active / Ended</td></tr></tbody></table>
+<h3>Completion Check</h3>
+<p>The channel row shows the correct SKU payable amount and validity period; the status is "Active".</p>
+<h3>Notes</h3>
+<ul><li>The association determines the products and prices available on landing pages (M-04); confirm active landing pages before changing prices.</li><li>The 60% discount floor is a hard constraint; configurations exceeding it will be blocked.</li></ul>
+<h3>Screenshots</h3>
+<p><img src="../images/M-03-plans.png" alt="Channel SKU Association" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-04" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-04</span><h2>Create Landing Pages and Get Campaign Links</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Choose the page type first: acquisition landing pages link only to a channel; payment landing pages additionally link to SKUs, with an optional promo.</p><h3>Creation Rules (page text)</h3>
+<blockquote class="note">Acquisition landing pages only record the channel, LP ID, and page configuration; payment landing pages additionally record the selected SKUs, and carry a Promo Code only when "Use Promo" is selected.</blockquote>
+<h3>Steps</h3>
+<ol><li>Entry: Marketing Center (营销中心) → <strong>Landing Page Management (落地页管理)</strong>.</li><li>Click <strong>+ New Landing Page</strong> and select the page type (acquisition landing page / payment landing page).</li><li>Acquisition landing page: select a channel and configure the page (skins, see M-05).</li><li>Payment landing page: additionally select SKUs (from the channel association plan, M-03); check "Use Promo" if a discount is needed.</li><li>After saving, an <strong>LP ID</strong> is generated and the link can be copied for campaigns.</li></ol>
+<h3>Field Reference</h3>
+<table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Page Type</td><td>Payment landing page / acquisition landing page</td></tr><tr><td>Page Style</td><td>Template ID, e.g. KR_SKIN_A (from M-05)</td></tr><tr><td>LP ID</td><td>System-generated (e.g. LP-EQJVRCQURJ), can be copied</td></tr><tr><td>Row Actions</td><td>Details / History / Edit / Copy Link</td></tr></tbody></table>
+<h3>Completion Check</h3>
+<p>The new landing page appears in the list, the LP ID can be copied, and the "Landing Pages Bound" count is updated in the channel (M-01).</p>
+<h3>Notes</h3>
+<ul><li>Landing pages attach to the channel code; the attribution chain is: Channel (M-01) → Channel SKU association (M-03) → Landing Page (this manual) → Order (O-01).</li><li>To change the page style, publish a template for the corresponding business line in Skin Management first.</li></ul>
+<h3>Screenshots</h3>
+<p><img src="../images/M-04-landings.png" alt="Landing Page Management" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-05" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-05</span><h2>Configure Landing Page Skins</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Configure landing page skins per business line; only after submission are they published and a template ID generated for selection in Landing Page Management.</p><h3>Page Description (original text)</h3>
+<blockquote class="note">Configure landing page skins per business line. You can save a draft and leave temporarily; <strong>only after submission is it published and a template ID generated</strong>, which Landing Page Management selects as the "Skin Type" by business line.</blockquote>
+<h3>Steps</h3>
+<ol><li>Entry: Marketing Center (营销中心) → <strong>Landing Page Skin Management (落地页皮肤管理)</strong>.</li><li>Click <strong>New Skin</strong> and select the business line and landing page type (payment landing page / acquisition landing page).</li><li>Configure the registration method: register an account with mobile number (with/without verification), no registration, or third-party login only.</li><li>You can save a draft; after clicking submit it is published and a template ID (e.g. <code>KR_SKIN_A</code>) is generated.</li><li>Row actions: <strong>Preview</strong>, <strong>Edit</strong> (editing after publishing generates a new version number V2/V3...), and <strong>Operation Log</strong>.</li></ol>
+<h3>Field Reference</h3>
+<table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Template ID</td><td>Generated after publishing; Landing Page Management (M-04) selects by this ID</td></tr><tr><td>Status</td><td>Published · V version number / Draft (unpublished)</td></tr><tr><td>Registration Method</td><td>Determines users' registration behavior on the landing page</td></tr></tbody></table>
+<h3>Completion Check</h3>
+<p>The skin status is "Published" with a template ID; the template can be selected when creating a new landing page in Landing Page Management.</p>
+<h3>Notes</h3>
+<ul><li>Unpublished drafts do not appear in the skin options of Landing Page Management.</li><li>Every edit and publish produces a new version; history can be traced via the operation log.</li></ul>
+<h3>Screenshots</h3>
+<p><img src="../images/M-05-skins.png" alt="Landing Page Skin Management" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-06" data-roles="Admin|Super Admin|Short-link Manager" data-module="Marketing"><div class="arthead"><span class="nid">M-06</span><h2>Create and Manage Short Links</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span><span class="badge">Short-link Manager</span></div><p class="artsum">Turn landing-page or campaign URLs into branded short links and manage them by business line, creator and validity.</p><h3>Entry and page</h3>
+<p>Entry: <strong>Marketing Center (营销中心) → Short Link Management (短链管理)</strong>.</p>
+<p>The page shows short links in the business lines allowed for the current role. Filter by business line, short link/code/name, creator and validity.</p>
+<p>Columns are: Business Line, Short Link Name, Short Link / Original URL, Domain, Notes, Status, Creator, Created / Expires, Actions.</p>
+<h3>Create a short link</h3>
+<ol><li>Click <strong>New Short Link (新建短链)</strong>.</li><li>Select the business line and enter the name, original URL and notes.</li><li>Set an expiry if needed and save.</li><li>Check the status in the list. Copy the short code for campaign or delivery use.</li></ol>
+<h3>Maintain short links</h3>
+<ul><li>Click <strong>Edit (编辑)</strong> to change editable information.</li><li>Open <strong>More (更多)</strong> to use the actions available for the current role.</li><li>An expired link is marked <strong>Expired (已过期)</strong> and no longer resolves for external use.</li></ul>
+<h3>Notes</h3>
+<ul><li>Domains and periodic quotas are controlled by system and role settings. Creation is blocked when the quota is exhausted.</li><li>Changing the original URL affects every visitor using that short code. Check live campaigns before editing.</li><li>You only see authorized business lines and links allowed by your role.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/M-06-short-links.png" alt="Short Link Management" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-07" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-07</span><h2>Create a Personal Payment Link</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Create a payment link for a specific user, guide payment for the intended plan and track its status.</p><h3>When to use</h3>
+<p>A personal payment link is for <strong>one specific user</strong>. Sales teams use it after a conversation to send a clear payment entry. Use general QR or campaign links (M-08) for public distribution.</p>
+<h3>Entry points</h3>
+<ol><li><strong>Marketing Center (营销中心) → Personal Payment Links (专属支付链接)</strong> to view and manage created links.</li><li><strong>Sales Center → My Follow-ups / Paid → More → Create Personal Payment Link (创建专属支付链接)</strong> to create one from the current user context.</li></ol>
+<p>When created from Sales Center, the current user is prefilled. Always verify the user, plan, amount and validity before creating the link.</p>
+<h3>Steps</h3>
+<ol><li>Open <strong>Create Personal Payment Link</strong> from the user's row.</li><li>Verify the user name and user ID.</li><li>Select the saleable plan and check its level, amount, currency and expiry.</li><li>Confirm and generate the link.</li><li>Copy the link for the user and monitor its status in Personal Payment Links.</li></ol>
+<h3>Status and results</h3>
+<ul><li>An unpaid link remains pending payment.</li><li>If the user opens the link without paying, the CC can follow up; a successful payment is authoritative.</li><li>An expired link cannot accept payment and must be recreated.</li><li>Payment results update the user and order. Attribution remains with the CC who sent the link and is not rewritten by later lead transfers.</li></ul>
+<h3>Notes</h3>
+<ul><li>Verify the recipient before sharing a personal link.</li><li>A personal link represents one recipient and one selected offer; it does not replace product or channel pricing configuration.</li><li>Cancelled, refunded and test orders are not valid deals.</li></ul><p class="updated">Last updated 2026-12-23</p></article><article id="M-08" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-08</span><h2>Create and Manage General Payment Links</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Create a general QR-code link for exhibitions or campaigns so users can log in and enter payment.</p><h3>Entry and purpose</h3>
+<p>Entry: <strong>Marketing Center (营销中心) → General Payment Links (通用支付链接)</strong>.</p>
+<p>Each row is a QR-code entry for an exhibition, material or campaign. Any user who scans, logs in and re-enters the third-party payment page generates a new order for that visit.</p>
+<h3>Create and edit</h3>
+<ol><li>Click <strong>New General Payment Link (新建通用支付链接)</strong>.</li><li>Enter the campaign name and select the business line, channel and plan.</li><li>Set the expiry and any other required information.</li><li>Save and return to the list to copy or edit the link.</li></ol>
+<h3>List and filters</h3>
+<p>Use <strong>All / Collecting / Expired</strong>. Filter by campaign name/link number, business line and channel, or reset filters.</p>
+<p>Open a link's detail view to see every order generated through it. Only links in <strong>Collecting</strong> status can accept new payments.</p>
+<h3>Notes</h3>
+<ul><li>A general link is not tied to one user and may be shared; do not use it instead of a personal payment link for a known customer.</li><li>An expired link keeps its historical orders but refuses new payment.</li><li>Editing affects every QR code or material already deployed. Check the active campaign before changing it.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/M-08-open-links.png" alt="General Payment Link" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-09" data-roles="Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-09</span><h2>Configure Account Hints on the Payment Confirmation Page</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Control, by business line, whether a successful-payment page shows a masked paid account and supported app login methods.</p><h3>Entry and scope</h3>
+<p>Entry: <strong>Marketing Center (营销中心) → Payment Confirmation Page Account Hints (支付确认页账号提示)</strong>.</p>
+<p>The setting applies to standard payment landing pages, general payment links and personal payment links, including full and balance payments. Every business line is off by default.</p>
+<h3>Turn on or off</h3>
+<ol><li>Choose a business line or a status view.</li><li>Find the target business line.</li><li>Turn the confirmation-page switch on or off.</li><li>Review the affected surfaces, local App login methods and last update.</li></ol>
+<p>Use <strong>All Business Lines / On / Off</strong> for quick filtering. Changes take effect immediately and record the operator and time.</p>
+<h3>Display rules</h3>
+<ul><li>The hint appears only after a successful order query.</li><li>It shows a masked paid account and the login methods supported by the local App.</li><li>Login methods and their order are read-only and determined by the local App.</li><li>When the setting is off or cannot be read, the confirmation page hides the hint without affecting payment.</li></ul>
+<h3>Notes</h3>
+<ul><li>This switch does not change the user account, login methods or order status.</li><li>One change affects standard pages, general links and personal links in the business line. Confirm App support before enabling it.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/M-09-account-hints.png" alt="Payment Confirmation Page Account Hints" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-10" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-10</span><h2>Maintain Referral Relationships and Reward Results</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Bind a friend referral by referred-user ID and automatically determine and issue benefits from first-lesson, purchase and social-content events.</p><h3>Entry points</h3>
+<ul><li><strong>Marketing Center (营销中心) → Referral Relationships (拉新关系)</strong>.</li><li><strong>User Center → Actions → Maintain Referral Relationship (维护拉新关系)</strong>.</li><li><strong>Sales Center → My Follow-ups / Paid → More → New Friend Referral / Maintain Referral Relationship</strong>.</li></ul>
+<p>When opened from User Center or Sales Center, the current user is prefilled.</p>
+<h3>Create a friend referral</h3>
+<ol><li>Click <strong>New Friend Referral (新建好友推荐)</strong>.</li><li>Confirm the referrer and enter the referred user's ID.</li><li>The system checks business-line consistency, registration eligibility, self-referral and duplicate relationships.</li><li>Confirm to save the binding.</li></ol>
+<p>One referred user can have only one referrer. A successful binding updates the referred user's registration source to <strong>Referral (拉新推荐)</strong>.</p>
+<h3>Unified referral list</h3>
+<p>The summary shows Referred Users, People Referred, Referral GMV and Benefit Issue Success Rate. One list combines the relationship, events, benefit level, issue logs and statuses. Switch the date basis between Relationship Binding Time and Order Payment Time, then filter by business line, source, owning CC, binding status, reward status and keyword.</p>
+<p>Open <strong>Details (详情)</strong> for the full event and issue history. <strong>Export (导出)</strong> generates an <code>.xls</code> using the current filters and permissions.</p>
+<h3>Manager approval and transfer</h3>
+<p>If the referred user already has another CC, the relationship waits for transfer approval. Authorized Sales Leads and admins can use <strong>Approve and Transfer (审批并转移)</strong>:</p>
+<ul><li>Approve: the system transfers the lead to the already-defined target CC and back-evaluates eligible events that occurred after binding.</li><li>Reject: the waiting record and decision remain, and no reward is issued.</li></ul>
+<p><strong>Add Membership Duration (添加会员时长)</strong> is an independent back-office action and is not a referral-reward entry.</p>
+<h3>Notes</h3>
+<ul><li>Benefits are triggered by first-lesson completion, first purchase and social-recommendation review results; binding alone does not issue a reward.</li><li>A transfer changes current ownership but does not rewrite the original relationship, operator, CC or prior GMV.</li><li>A departed referrer or owning CC keeps the historical record; a new owner only handles later work.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/M-10-referral-relations.png" alt="Referral Relationships" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="M-11" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Marketing"><div class="arthead"><span class="nid">M-11</span><h2>Register and Review Social Recommendations</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">CCs register a user&#x27;s social content, social operations review it and eligible referral benefits are issued automatically.</p><h3>Entry points</h3>
+<ul><li><strong>Marketing Center (营销中心) → Social Recommendations (社媒推荐)</strong>.</li><li><strong>Sales Center → My Follow-ups / Paid → More → Register Social Recommendation (登记社媒推荐)</strong>.</li><li><strong>User Center → Actions → Register Social Recommendation</strong>.</li></ul>
+<h3>Register content</h3>
+<ol><li>Click <strong>Register Social Recommendation</strong>.</li><li>Verify the referred user's ID and registering CC.</li><li>Select the platform and content type, then add a link or upload a file as required.</li><li>Confirm the necessary authorization and submit.</li><li>The record enters <strong>Pending Review</strong> for social operations.</li></ol>
+<p>The same user and same content file or link creates only one valid record. There is no end-user submission page in this phase and no automatic scrape of third-party platforms.</p>
+<h3>Review and rewards</h3>
+<ul><li>Social operations review the content and record the result.</li><li>Once valid, the system checks whether the content is officially selected, creates the reward event, determines the benefit level and issues the benefit.</li><li>Review, selection, reward status and issue logs remain traceable. Invalid content creates no reward and keeps the reason and note.</li></ul>
+<h3>List and export</h3>
+<p>Filter by date range, business line, registering CC, platform, review status, selection status, reward status and keyword. The list includes submission, referred user, content, reviewer, selection, benefit and action information.</p>
+<p><strong>Export (导出)</strong> generates an <code>.xls</code> for the current filters and authorized scope.</p>
+<h3>Notes</h3>
+<ul><li>Do not submit screenshots, contact details or third-party content without authorization.</li><li><strong>Approved</strong>, <strong>Officially Selected</strong> and <strong>Benefit Issued</strong> are separate states.</li><li>CCs register for formal users only. Duplicate content or callbacks do not issue duplicate rewards.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/M-11-social-recommendations.png" alt="Social Recommendations" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="O-01" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Users &amp; Orders"><div class="arthead"><span class="nid">O-01</span><h2>Search Orders, Verify Payments and Export</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Search unified App-event, App-pending and Web orders in Order Center, verify status, payment and product, and export.</p><h3>Entry</h3>
+<p>Entry: <strong>Order Management (订单管理) → Order Center (订单中心)</strong>.</p>
+<p>Order Center combines App events, App pending payments and Web orders. App orders keep their original order number and source; unified App detail is not yet provided.</p>
+<h3>Search</h3>
+<p>Search supports <strong>Order ID / User ID / Phone / Product Name / Promo Code</strong>.</p>
+<p>Basic filters are <strong>Business Line → User Type → Order Status → Payment Method</strong>. Expand <strong>More Filters (更多筛选)</strong> or use <strong>Reset Filters (重置筛选)</strong>.</p>
+<ol><li>Start with User ID or Order ID.</li><li>Verify source, product, order status, payment method, time and amount.</li><li>Open the amount or product for detail and state history.</li><li>For reconciliation, narrow business line, status, method and date, then click <strong>Export (导出)</strong>.</li></ol>
+<h3>Common checks</h3>
+<table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody><tr><td>User says paid, order is unpaid</td><td>Payment method, time, order ID and payment callback</td></tr><tr><td>App order not found</td><td>Order ID, user, business line and whether it is in App events, App pending or Web</td></tr><tr><td>Amount differs</td><td>List price, discount, paid amount and currency; never compare across currencies</td></tr><tr><td>Cancelled or refunded</td><td>Current order status and payment details; do not keep a refunded order as a deal</td></tr></tbody></table>
+<h3>Export and notes</h3>
+<ul><li>Export uses the current filter and defaults to <code>.xls</code>; order and export permissions are required.</li><li>Cancelled, fully refunded and test orders are not valid deals or GMV.</li><li>Orders contain sensitive user and payment data.</li><li>Use <strong>Payment Monitoring (O-02)</strong> to investigate payment failure reasons and unpaid users.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/O-01-orders.png" alt="Order Center" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="O-02" data-roles="Admin|Super Admin" data-module="Users &amp; Orders"><div class="arthead"><span class="nid">O-02</span><h2>Use Payment Monitoring to Locate Payment Issues</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Locate failed payments and inspect unpaid users through Overview, Provider Comparison, Failed Orders and User Follow-up.</p><h3>Entry and permissions</h3>
+<p>Entry: <strong>Order Management (订单管理) → Payment Monitoring (支付监控)</strong>.</p>
+<p>This is a read-only analysis view. It inherits existing order-view permissions and business-line data scope. The header shows the data timestamp and operator time zone.</p>
+<h3>Filters</h3>
+<p>The order is <strong>Country / Region → Payment Provider / Channel → Observation Window → Payment Method</strong>. The default window is the last 7 days. Use <strong>Reset (重置)</strong> to clear filters.</p>
+<table><thead><tr><th>Tab</th><th>Purpose</th></tr></thead><tbody><tr><td>Overview (运行概览)</td><td>Payment overview and overall, technical and business success rates</td></tr><tr><td>Provider Comparison (厂商对比)</td><td>Compare payment providers or channels</td></tr><tr><td>Failed Orders (失败订单)</td><td>Locate failed orders and failure reasons</td></tr><tr><td>User Follow-up (用户跟进)</td><td>Review users with failed or still-pending payment</td></tr></tbody></table>
+<p>Overall success rate is the primary metric. Attribution pending is included in business failure; pending confirmation is excluded from success rate. Compare metrics only under the same business line, payment method, provider and window.</p>
+<h3>Suggested workflow</h3>
+<ol><li>Use Overview to determine whether failures are technical or business-related.</li><li>Use Provider Comparison to see whether one provider or channel dominates.</li><li>Use Failed Orders to locate the affected orders.</li><li>Use User Follow-up when the user needs sales outreach.</li></ol>
+<h3>Notes</h3>
+<ul><li>“No data yet (尚未取数)” and the data timestamp are not real-time payment results. Verify an individual order in Order Center.</li><li>Payment Monitoring is read-only: it does not refund, edit, retry or change user status.</li><li>Failed orders and contact details are sensitive. Use them only for authorized work.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/O-02-payment-monitor.png" alt="Payment Monitoring" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="U-00" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Users &amp; Orders"><div class="arthead"><span class="nid">U-00</span><h2>Users and Orders Overview</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Entry points and common tasks for User Center, Order Center and Payment Monitoring.</p><table><thead><tr><th>Page</th><th>Guide</th><th>Common tasks</th></tr></thead><tbody><tr><td>User Management → User List</td><td>U-01</td><td>Search users, inspect profile and learning data, claim unassigned leads, maintain membership and referral relations, export</td></tr><tr><td>Order Management → Order Center</td><td>O-01</td><td>Search App/Web orders, verify payment and status, export</td></tr><tr><td>Order Management → Payment Monitoring</td><td>O-02</td><td>Review success rate, provider performance, failed orders and unpaid users</td></tr></tbody></table>
+<p>Linked flow:</p>
+<p><code>User registers and submits a lead → Lead enters Sales Center → User pays → Order and Payment Monitoring show it → User remains in Paid for renewal follow-up</code></p>
+<p>Claiming a lead in User Center keeps the business line unchanged and sets the current CC to the operator. Confirm eligibility before claiming.</p><p class="updated">Last updated 2026-12-23</p></article><article id="U-01" data-roles="Sales Rep|Sales Lead|Admin|Super Admin" data-module="Users &amp; Orders"><div class="arthead"><span class="nid">U-01</span><h2>Find Users, Claim Leads and Resolve User Issues</h2></div><div class="badges"><span class="badge">Sales Rep</span><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Search User Center by user, source, advertising and status; review profile and learning data; handle claim, membership and referral actions.</p><h3>Entry and filters</h3>
+<p>Entry: <strong>User Management (用户管理) → User List (用户列表)</strong>, titled <strong>User Center (用户中心)</strong>.</p>
+<p>Search supports <strong>User ID / Name / Login Account</strong>. Filter order:</p>
+<p><code>User Type → Registration Method → Registration Source → Landing Page Source → App Source → Ad Channel → Campaign → Ad Set → Ad → Business Line → User Status → Consultation Appointment → Registration Time</code></p>
+<p>Query after setting filters, or click <strong>Reset (重置)</strong>. Authorized business lines and organizations limit the data.</p>
+<h3>Reading the list</h3>
+<table><thead><tr><th>Field group</th><th>Use</th></tr></thead><tbody><tr><td>User ID / Name / Login Account</td><td>Identify the same person across users, orders and leads</td></tr><tr><td>User Type / Status</td><td>Formal or guest; unpaid, trial or paid stage</td></tr><tr><td>Registration Method / Source</td><td>Troubleshoot phone, third-party login and referral source</td></tr><tr><td>Channel, Ad Channel, Campaign, Ad Set, Ad</td><td>Verify attribution</td></tr><tr><td>Consultation Appointment / Appointment Time</td><td>Review booking outcome</td></tr><tr><td>Age Band / Course Level / Learning Level</td><td>Understand course fit</td></tr><tr><td>Expiry / Promo Code</td><td>Verify benefit and price source</td></tr><tr><td>CC / Last Modified By / Actions</td><td>Review ownership and actions</td></tr></tbody></table>
+<h3>Claim an unassigned lead</h3>
+<ol><li>Search or filter to the target user.</li><li>Confirm the user has a related lead, registered by phone and has no current CC.</li><li>Claim a single row directly. Bulk claim applies only to checked eligible rows on the <strong>current page</strong> and requires confirmation.</li><li>Refresh to confirm your account is the current CC, then check Sales Center → My Follow-ups.</li></ol>
+<p>Claiming never overwrites another CC and never changes the business line. The lead's current organization becomes the claimant's primary organization, with an organization snapshot retained.</p>
+<h3>Other common actions</h3>
+<ul><li><strong>Edit Info / Add Membership Duration / Adjust Formal Course Level</strong>: open <strong>Actions (操作)</strong>, verify the user and change, then submit.</li><li><strong>Maintain Referral Relationship / Register Social Recommendation</strong>: the current user is prefilled. See M-10 and M-11.</li><li><strong>View verification code</strong>: only for authorized login support; never forward or screenshot it.</li><li><strong>Export</strong>: exports the current filtered scope as <code>.xls</code> and needs separate permission.</li></ul>
+<h3>No action buttons?</h3>
+<ul><li>Guests may have no login account and therefore no related actions.</li><li>Missing role or data scope hides the action.</li><li>Check role, business line and organization permissions; do not bypass with URL changes.</li></ul>
+<h3>Notes</h3>
+<p>Phone numbers, codes and exports are sensitive. After a claim or membership change, confirm the refreshed list, Sales Center and order records together.</p>
+<h3>Screenshot</h3>
+<p><img src="../images/U-01-userlist.png" alt="User Center" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="A-01" data-roles="Super Admin|Admin" data-module="System Admin"><div class="arthead"><span class="nid">A-01</span><h2>Configure Organization, Roles and Permissions</h2></div><div class="badges"><span class="badge adm">Super Admin</span><span class="badge adm">Admin</span></div><p class="artsum">Maintain organization, members, roles, RBAC module permissions and audit logs in System Configuration, and distinguish feature access from data scope.</p><h3>Entry and page</h3>
+<p>Entry: <strong>System Management (系统管理) → System Configuration (系统配置)</strong>.</p>
+<table><thead><tr><th>Tab</th><th>Purpose</th><th>Guide</th></tr></thead><tbody><tr><td>Organization (组织架构)</td><td>Maintain the organization tree and members' primary organizations</td><td>This article</td></tr><tr><td>Member Accounts (成员账号)</td><td>Add members, assign roles/business lines, primary organization and calling</td><td>A-06</td></tr><tr><td>Roles &amp; Permissions (角色权限)</td><td>Define roles, modules and operation levels</td><td>This article</td></tr><tr><td>Audit Log (操作日志)</td><td>Trace organization, member, role and rule changes</td><td>A-05</td></tr></tbody></table>
+<h3>Organization</h3>
+<p>The organization tree defines ownership and organization scope. A business line is the root and can contain departments and teams.</p>
+<ol><li>Open <strong>System Configuration → Organization</strong>.</li><li>Select a business line and expand its nodes.</li><li>Add or maintain a subordinate organization within the editable scope.</li><li>When assigning a member, select one primary organization for that business line.</li><li>Before transfer or deactivation, confirm how held leads and tasks will be handed over.</li></ol>
+<p>Operations retain organization snapshots. Moving a member does not automatically move existing leads. Business users do not delete organization nodes directly; first move members and dependent configuration.</p>
+<h3>Roles and permissions</h3>
+<ol><li>Open <strong>System Configuration → Roles &amp; Permissions</strong>.</li><li>Review role, responsibility, data permission, member count and actions.</li><li>Use <strong>+ Add Role</strong> or <strong>RBAC Module Configuration</strong> to define capabilities.</li><li>Use <strong>View Permissions</strong> or <strong>Edit Permissions</strong> on a role.</li><li>After saving, confirm menus and data scope as a member of that role.</li></ol>
+<p>The permission matrix uses:</p>
+<ul><li><strong>Operable</strong>: view, add, edit or execute.</li><li><strong>Read-only</strong>: view or export without editing.</li><li><strong>No access</strong>: menu hidden.</li></ul>
+<h3>Feature permission versus data scope</h3>
+<ul><li><strong>Role</strong> determines modules and actions.</li><li><strong>Business line</strong> determines which business the data belongs to.</li><li><strong>Organization scope</strong> determines whether a member sees self, an organization subtree or every authorized node.</li><li><strong>Sensitive actions</strong> such as phone numbers, export, membership changes, ownership changes and calling require separate permission.</li></ul>
+<p>Changing one dimension does not replace the others. Seeing a menu never grants all data.</p>
+<h3>Notes</h3>
+<ul><li>A role change affects every member in it; confirm the impact before saving.</li><li>Historical organization snapshots are not rewritten; new queries, assignments and statistics use current configuration.</li><li>Every organization, member, role and rule change should remain traceable in Audit Log.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/A-01-roles.png" alt="System Configuration - Roles and Permissions" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article><article id="A-02" data-roles="Sales Lead|Admin|Super Admin" data-module="System Admin"><div class="arthead"><span class="nid">A-02</span><h2>Configure Lead Assignment, Recycling and Freezing</h2></div><div class="badges"><span class="badge">Sales Lead</span><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Maintain channel routing, sales weights, first-call reassignment, unpaid recycling and freezing rules by business line.</p><h3>Entry</h3>
+<p>Entry: <strong>Sales Management (销售管理) → Sales Center → Assignment &amp; Recycle Settings (分配与掉库设置)</strong>.</p>
+<p>Select a <strong>Business Line</strong>, then work in the tabs: <strong>Grouping Rules, Sales Weights, Recycle Rules, Unconverted Recycling, First-Call Reassignment and Freeze Configuration</strong>. Check the business line before saving; Cancel/Close discards unsaved drafts.</p>
+<h3>Grouping rules</h3>
+<ol><li>Click <strong>Add Rule</strong>.</li><li>Multi-select one or more <strong>channels</strong> and the <strong>target teams</strong> from the organization tree.</li><li>Confirm enabled status and save the rule, then save the panel.</li><li>In one business line, one channel can belong to only one rule.</li></ol>
+<p>When matched, assignment considers only enabled, eligible, positive-weight members whose primary organization is one of the selected teams. If none is eligible, the lead enters the business-line pending pool; it never goes to an unselected team. Unmatched channels use the normal business-line weights.</p>
+<h3>Sales weights</h3>
+<ul><li>One row per recipient: <code>Recipient → Primary Organization → Weight → Email</code>.</li><li>Weight 0 excludes a member from automatic assignment but keeps existing leads.</li><li>Primary-organization filtering only changes the table view.</li><li>New values affect only leads entering an unassigned state after saving.</li></ul>
+<h3>First-call reassignment</h3>
+<p>The current assignment cycle is checked for any outbound record within the configured window. If none exists, the lead may be reassigned to another eligible CC. At the maximum count or with no candidate, it returns to Lead Pool. Connection is not required for the first-call check.</p>
+<h3>Unconverted-lead recycling</h3>
+<p>Independent rules cover:</p>
+<ul><li>Never booked.</li><li>Booked but not converted.</li><li>Extra protection after a payment link expires.</li></ul>
+<p>Each rule has its own switch. A valid payment, valid appointment, valid payment link or frozen lead within quota protects against recycling. Recycled leads return to Lead Pool; automatic reassignment follows current configuration.</p>
+<h3>Freeze settings</h3>
+<ul><li>Set one freeze quota for every CC in the business line. The default is 50, configurable from 0 to 200.</li><li>With auto-unfreeze on, expiry releases quota and immediately rechecks recycling. With it off, freezes do not expire automatically.</li><li>Reducing the quota does not force-release existing freezes; it only blocks new ones.</li><li>Payment, reassignment, return, re-claim, deactivation or departure releases freezes under the rules.</li></ul>
+<h3>Notes</h3>
+<p>The former “no follow-up within 7,200 minutes” drop is retired. New rules affect the applicable business line only and never rewrite historical leads, completed events or existing ownership.</p><p class="updated">Last updated 2026-12-23</p></article><article id="A-03" data-roles="Super Admin|Admin|Sales Lead" data-module="System Admin"><div class="arthead"><span class="nid">A-03</span><h2>Understand Permissions, Data Scope and Sensitive Actions</h2></div><div class="badges"><span class="badge adm">Super Admin</span><span class="badge adm">Admin</span><span class="badge">Sales Lead</span></div><p class="artsum">Distinguish feature, business-line, organization and object permissions, and explain why menus, data and buttons are visible.</p><h3>Four permission layers</h3>
+<table><thead><tr><th>Layer</th><th>Determines</th><th>Configuration</th></tr></thead><tbody><tr><td>Feature / role</td><td>Module and action access</td><td>System Configuration → Roles &amp; Permissions</td></tr><tr><td>Business line</td><td>Which business lines are accessible</td><td>Role and member business lines</td></tr><tr><td>Organization scope</td><td>Self, organization subtree or all authorized nodes</td><td>Primary organization and data grant in that business line</td></tr><tr><td>Sensitive action</td><td>Phone access, export, membership changes and other high-risk actions</td><td>Role action permission</td></tr></tbody></table>
+<p>“All nodes” means all nodes authorized to the account, never the whole company. Business lines remain isolated.</p>
+<h3>Common checks</h3>
+<ul><li><strong>Menu missing</strong>: role lacks the module.</li><li><strong>Menu visible, no data</strong>: check business line, primary organization, data grant and filters.</li><li><strong>Only own data</strong>: ordinary sales reps normally see own leads and authorized public pools.</li><li><strong>User visible but phone/export unavailable</strong>: sensitive capabilities are separately authorized.</li><li><strong>Opening a URL is blocked</strong>: the backend checks current permission; a copied URL does not bypass it.</li><li><strong>History disappears after a transfer</strong>: review self scope and organization snapshots; past events are not rewritten.</li></ul>
+<h3>Pool, self and organization</h3>
+<ul><li>Lead Pool is shared; an unclaimed lead is not “mine”.</li><li>A claim or assignment makes it the current CC's own lead.</li><li>Organization scope defines visible and manageable subtrees. A lead has one current owning node and keeps the organization snapshot from each event.</li><li>Admin configuration does not automatically grant contact details, recordings or export.</li></ul>
+<h3>Sensitive actions</h3>
+<p>Sensitive examples include viewing full phone numbers or codes, playing/downloading recordings or transcripts, exporting users/leads/orders/calls, changing membership or course level, ownership transfer, freeze, return, bulk assignment, calling and changing business rules.</p>
+<p>Confirm the user, reason and scope first; verify the list, detail and audit log afterwards. Personal or cross-business data follows company compliance requirements.</p>
+<h3>Related pages</h3>
+<ul><li>Roles and organization: A-01</li><li>Assignment and recycling: A-02</li><li>Members: A-06</li><li>Audit log: A-05</li></ul><p class="updated">Last updated 2026-12-23</p></article><article id="A-05" data-roles="Super Admin|Admin" data-module="System Admin"><div class="arthead"><span class="nid">A-05</span><h2>Querying the System Configuration Audit Log</h2></div><div class="badges"><span class="badge adm">Super Admin</span><span class="badge adm">Admin</span></div><p class="artsum">In the System Configuration → Audit Log tab, trace who changed which configuration and when by module, operator, and time range.</p><h3>Steps</h3>
+<ol><li>Entry: System Management (系统管理) → System Configuration (系统配置) → <strong>Audit Log (操作日志)</strong> tab.</li><li>Combine filters as needed: <strong>Module (模块)</strong> (e.g. Member Accounts (成员账号), Roles &amp; Permissions (角色权限)), <strong>operator email (操作人邮箱)</strong>, <strong>start/end time (开始/结束时间)</strong>.</li><li>Click <strong>Search (搜索)</strong> to view results; the list fields are: Module, Action (add/edit/enable/disable, etc.), Object, Operator, Time.</li></ol>
+<h3>Completion check</h3>
+<p>You can locate the target change record and confirm the operator and the time it occurred.</p>
+<h3>Notes</h3>
+<ul><li>Every change to roles &amp; permissions and member accounts is recorded automatically; no manual registration is needed.</li><li>Logs are for tracing and review only; they cannot be modified or deleted.</li><li>Admins are advised to spot-check changes related to permissions and outbound calling binding once a week (see A-03 for compliance retention requirements).</li></ul>
+<h3>Screenshots</h3>
+<p><img src="../images/A-01-logs.png" alt="Audit Log tab" loading="lazy"></p><p class="updated">Last updated 2026-11-10</p></article><article id="A-06" data-roles="Super Admin|Admin" data-module="System Admin"><div class="arthead"><span class="nid">A-06</span><h2>Manage Member Accounts, Organizations and Roles</h2></div><div class="badges"><span class="badge adm">Super Admin</span><span class="badge adm">Admin</span></div><p class="artsum">Add or edit members, assign roles, business lines, primary organizations and positions, and maintain status and calling binding.</p><h3>Entry</h3>
+<p>Entry: <strong>System Management (系统管理) → System Configuration → Member Accounts (成员账号)</strong>.</p>
+<p>The list helps locate members by email, name, role, business line, primary organization, position, status, calling binding and actions.</p>
+<h3>Add a member</h3>
+<ol><li>Click <strong>Add Member (新增成员)</strong>.</li><li>Enter the company email and name.</li><li>Assign a role and business lines; select one primary organization per business line.</li><li>Choose applicable position tags such as CC, Short-link Manager or TMK.</li><li>If the member makes calls, complete calling binding.</li><li>Save, verify status and ask the member to sign in again to confirm menus and data scope.</li></ol>
+<h3>Edit and account status</h3>
+<ul><li>Use <strong>Edit Member (编辑成员)</strong> to change role, business lines, primary organization or positions.</li><li>Use <strong>Bind Calling (绑定外呼)</strong> or <strong>Manage Calling (管理外呼)</strong>.</li><li>Set inactive or departed members to <strong>Disabled (停用)</strong>. Access to sign-in, assignment, claim, query and export stops immediately; history, organization snapshots and calls remain.</li><li>When reactivating, verify role, business lines and primary organization.</li></ul>
+<h3>Transfer and departure</h3>
+<ul><li>A transfer must explicitly handle current leads, tasks and recipient; changing primary organization does not automatically move all customers.</li><li>On departure or disablement, freezes release under the rules, current leads enter handover and historical ownership remains.</li><li>An authorized Sales Lead or admin handles reassignment in Sales Center and verifies the result in Audit Log.</li></ul>
+<h3>Common issues</h3>
+<ul><li><strong>Wrong menu</strong>: check role and position.</li><li><strong>Menu visible, data missing</strong>: check business line and primary organization.</li><li><strong>Missing action</strong>: check action permission and sensitive permissions such as export.</li><li><strong>Not selected for assignment</strong>: check enabled status, primary organization, leave and positive sales weight.</li></ul><p class="updated">Last updated 2026-12-23</p></article><article id="A-07" data-roles="Admin|Super Admin" data-module="System Admin"><div class="arthead"><span class="nid">A-07</span><h2>Manage the Calling Number Pool and Connection Rate</h2></div><div class="badges"><span class="badge adm">Admin</span><span class="badge adm">Super Admin</span></div><p class="artsum">Maintain outbound numbers by provider, route, business line and status, and review their connection rate for the last 7 days.</p><h3>Entry</h3>
+<p>Entry: <strong>System Management (系统管理) → Number Pool Management (号码池管理)</strong>.</p>
+<p>The total number count appears below the page title. The top-right actions are <strong>Refresh (刷新)</strong>, <strong>Bulk Import (批量导入)</strong> and <strong>Add Number (新增号码)</strong>.</p>
+<h3>Filters and fields</h3>
+<p>Filter order: <strong>Number → Provider → Route → Business Line → Status → Statistics Start Date → Statistics End Date</strong>.</p>
+<p>The connection rate defaults to the last 7 days, including today. Click <strong>Query (查询)</strong> or <strong>Reset (重置)</strong>.</p>
+<p>Columns are: Number, Provider, Route, Connection Rate, Owning Business Line, Status, Actions.</p>
+<h3>Add or import</h3>
+<ol><li>Click <strong>Add Number</strong> and enter the number, provider, route, business line and initial status.</li><li>Use <strong>Bulk Import</strong> for multiple numbers, following the provided template.</li><li>Check successful, failed and skipped rows after import.</li><li>Verify business line, route and status in the list.</li></ol>
+<h3>Maintain and troubleshoot</h3>
+<ul><li>Confirm a route is still active before editing a number.</li><li>When connection rate is low, compare the period, route and other numbers before changing status.</li><li>Disabling a number keeps historical call records but removes it from future candidate use.</li></ul>
+<h3>Notes</h3>
+<ul><li>The number pool is calling infrastructure available only to authorized admins.</li><li>Numbers and calling records are sensitive. Do not share screenshots or use unauthorized numbers.</li><li>Coordinate changes with the outbound-calling owner to avoid disrupting active business lines.</li></ul>
+<h3>Screenshot</h3>
+<p><img src="../images/A-07-number-pool.png" alt="Number Pool Management" loading="lazy"></p><p class="updated">Last updated 2026-12-23</p></article>
+  </main>
+</div>
+<script>
+(function(){
+var chips=document.querySelectorAll('.chip[data-role]');
+var items=document.querySelectorAll('.navitem[data-target]');
+var arts=document.querySelectorAll('article[data-roles]');
+var emptyTip=document.getElementById('empty-tip');
+var navToggle=document.getElementById('mobile-nav-toggle');
+var navBody=document.getElementById('nav-body');
+var ALL=document.body.dataset.all;
+var curRole=ALL, kw='';
+function apply(){
+  var visible=0;
+  arts.forEach(function(a){
+    var roles=(a.dataset.roles||'').trim().split(/\s*\|\s*/);
+    var okRole=(curRole===ALL)||roles.indexOf(curRole)>=0;
+    var okKw=!kw||a.textContent.toLowerCase().indexOf(kw)>=0;
+    var show=okRole&&okKw;
+    a.classList.toggle('hidden',!show);
+    if(show)visible++;
+  });
+  var navByTarget={};
+  items.forEach(function(n){navByTarget[n.dataset.target]=n;});
+  arts.forEach(function(a){
+    var n=navByTarget[a.id];
+    if(n)n.classList.toggle('hidden',a.classList.contains('hidden'));
+  });
+  document.querySelectorAll('.navgroup').forEach(function(g){
+    var any=g.querySelector('.navitem:not(.hidden)');
+    g.classList.toggle('hidden',!any);
+  });
+  document.querySelectorAll('.quickcard[data-quick-module]').forEach(function(card){
+    var any=Array.prototype.some.call(arts,function(a){
+      return a.dataset.module===card.dataset.quickModule && !a.classList.contains('hidden');
+    });
+    card.classList.toggle('hidden',!any);
+  });
+  emptyTip.style.display=visible?'none':'block';
+}
+chips.forEach(function(c){c.addEventListener('click',function(){
+  chips.forEach(function(x){x.classList.remove('on')});
+  c.classList.add('on');curRole=c.dataset.role;apply();
+});});
+document.getElementById('q').addEventListener('input',function(e){
+  kw=e.target.value.trim().toLowerCase();apply();
+});
+if(navToggle&&navBody){navToggle.addEventListener('click',function(){
+  var open=navBody.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded',open?'true':'false');
+});}
+apply();
+})();
+</script>
+</body>
+</html>
