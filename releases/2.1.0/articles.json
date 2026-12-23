@@ -1,0 +1,744 @@
+{
+  "zh": [
+    {
+      "id": "A-01",
+      "title": "配置组织架构、角色与权限",
+      "module": "系统管理",
+      "updated": "2026-12-23",
+      "summary": "在系统配置中维护组织架构、成员、角色、RBAC 模块权限和操作日志，理解功能权限与数据范围的区别。",
+      "content_hash": "caaf0350a53283ee61e31cf7ea49d528b364ed309ec1c091d11a2d9f83e80ff7",
+      "src": "docs/system/A-01.md"
+    },
+    {
+      "id": "A-02",
+      "title": "配置线索分配、回收与冻结",
+      "module": "系统管理",
+      "updated": "2026-12-23",
+      "summary": "在分配与掉库设置中按业务线维护渠道分组、销售权重、首次外呼改派、未成交回收和冻结规则。",
+      "content_hash": "2efaa82c4cdc56b2a8ae1883fe4a70823b8b0ee59134f646d481eb1ebe256431",
+      "src": "docs/system/A-02.md"
+    },
+    {
+      "id": "A-03",
+      "title": "理解权限、数据范围与敏感操作",
+      "module": "系统管理",
+      "updated": "2026-12-23",
+      "summary": "区分角色功能、业务线、组织数据范围和对象操作权限，判断菜单、数据与按钮为什么可见或不可见。",
+      "content_hash": "4a54f65f5fe71596df36235f8f382d5a2910c8e2dff1a84368bd2da71d889644",
+      "src": "docs/system/A-03.md"
+    },
+    {
+      "id": "A-04",
+      "title": "外呼准备、线路与坐席排障",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "发起外呼前确认坐席、业务线、号码池和网络状态，并按现象快速排查。",
+      "content_hash": "e3c299110c7deac28041605851ca48d508b7c9fd3f7c7183374f19a781d86b74",
+      "src": "docs/system/A-04.md"
+    },
+    {
+      "id": "A-05",
+      "title": "查询系统配置操作日志",
+      "module": "系统管理",
+      "updated": "2026-12-23",
+      "summary": "在系统配置 → 操作日志页签，按模块、操作人、时间范围追溯谁在什么时间改了什么配置。",
+      "content_hash": "1d839dbd1381e8cdc6d8eeb20c1e1ea73583820cfeec225b35c99dc57bbdecbe",
+      "src": "docs/system/A-05.md"
+    },
+    {
+      "id": "A-06",
+      "title": "管理成员账号、组织与角色",
+      "module": "系统管理",
+      "updated": "2026-12-23",
+      "summary": "在成员账号中新增或编辑成员，分配角色、业务线、主组织和岗位，并维护账号状态与外呼绑定。",
+      "content_hash": "ac5cac13cbe872e112ffbd04dda881734eb05ee18e7552df5fafaf2e8fb5e131",
+      "src": "docs/system/A-06.md"
+    },
+    {
+      "id": "A-07",
+      "title": "管理号码池与接通率",
+      "module": "系统管理",
+      "updated": "2026-12-23",
+      "summary": "按供应商、线路、业务线和状态维护外呼号码，并查看号码最近 7 天接通率。",
+      "content_hash": "ae391ceb76557a426df998d7ac52c2869fd986445e1ab2b6e1245367a6cdb85b",
+      "src": "docs/system/A-07.md"
+    },
+    {
+      "id": "A-08",
+      "title": "维护组织架构高级操作",
+      "module": "系统管理",
+      "updated": "2026-12-23",
+      "summary": "新增、编辑、更换上级、启停组织并批量转移成员；执行前预览受影响的成员、线索和规则。",
+      "content_hash": "88bb889fea24f096c14beef39bd6d2df537ef0217330bd12ac609ed88719fa05",
+      "src": "docs/system/A-08.md"
+    },
+    {
+      "id": "D-01",
+      "title": "查看管理看板与转化明细",
+      "module": "管理看板",
+      "updated": "2026-12-23",
+      "summary": "按业务线、当前 CC 和注册日期查看六环转化、五项跟进转化、支付结果和可下钻明细。",
+      "content_hash": "8d810a7021e068775cdeb6cd0329fcb6341946d24567d8d3e7bf90078b650fd4",
+      "src": "docs/dashboard/D-01.md"
+    },
+    {
+      "id": "G-00",
+      "title": "快速开始：登录、角色与常用任务",
+      "module": "开始使用",
+      "updated": "2026-12-23",
+      "summary": "登录 CRM，确认角色与业务线范围，并按工作任务找到对应的使用手册。",
+      "content_hash": "985ebc4e251b75fa005caa4be16ddffcaa28a2268ab8b3f5be1bd240936abc93",
+      "src": "docs/start/G-00.md"
+    },
+    {
+      "id": "M-00",
+      "title": "营销中心配置总览",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "营销中心覆盖投放归因、售卖配置、支付入口和拉新奖励，按业务目标组合使用各功能。",
+      "content_hash": "1766dbe6fe947e8d33bf100ffee54a5b8405eec8535d9c91cf204bc81d076aae",
+      "src": "docs/marketing/M-00.md"
+    },
+    {
+      "id": "M-01",
+      "title": "新增与维护渠道",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "先维护业务线下的渠道类型，再建立具体的销售、KOL、Meta、Google 等渠道；渠道码由系统生成。",
+      "content_hash": "57f206fae80eedc93c4edaf8edc54279fe827c8dfa921fbac7b4e8f859ddbb16",
+      "src": "docs/marketing/M-01.md"
+    },
+    {
+      "id": "M-02",
+      "title": "查询可售 SKU",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "SKU 由商品系统统一维护；营销中心仅用于查询和选择已有商品。",
+      "content_hash": "c7273f0ce9892b6b4e28750f13cbd49303fd46055e6db3fe348a419fe80f40a2",
+      "src": "docs/marketing/M-02.md"
+    },
+    {
+      "id": "M-03",
+      "title": "配置渠道 SKU 关联与价格规则",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "每个渠道仅维护一套关联规则；在同一行查看每个 SKU 的售卖规则与应付金额，可配置折扣或立减。",
+      "content_hash": "071a69bcc2faae8b05c58e17900d84c41c3da1d52b4db9c7a7af0f4a84f9a5de",
+      "src": "docs/marketing/M-03.md"
+    },
+    {
+      "id": "M-04",
+      "title": "创建落地页与获取投放链接",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "先选择页面类型：获客落地页仅关联渠道；支付落地页再关联 SKU，并可选择是否使用优惠。",
+      "content_hash": "c269519d72329a0f1fe9cb3faba0f6aebe27663121dd60dc337d9694fa93fbd5",
+      "src": "docs/marketing/M-04.md"
+    },
+    {
+      "id": "M-05",
+      "title": "配置落地页皮肤",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "按业务线配置落地页皮肤；提交后才发布并生成模板 ID，供落地页管理选择。",
+      "content_hash": "e598d0e9f4aa8eca58aa1ddc36763924b7bd57339d6766e0d5dcc5495d2f0884",
+      "src": "docs/marketing/M-05.md"
+    },
+    {
+      "id": "M-06",
+      "title": "创建与维护短链",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "将落地页或活动地址生成品牌短链，按业务线、创建人和有效状态管理短链。",
+      "content_hash": "4e1a0fbd22fe6c2dd867e5111300742087ce874bcfd0e20528cd4b592d17b0ff",
+      "src": "docs/marketing/M-06.md"
+    },
+    {
+      "id": "M-07",
+      "title": "创建专属支付链接",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "为指定用户创建专属支付链接，引导用户完成对应会员方案付款，并追踪链接与支付状态。",
+      "content_hash": "c6583f2b397915873eb8f55b263d9073b0cb09d9996125014720f7ad9a2feae8",
+      "src": "docs/marketing/M-07.md"
+    },
+    {
+      "id": "M-08",
+      "title": "创建与维护通用支付链接",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "为展会、物料或公开活动创建通用二维码链接，任何用户扫码登录后均可进入支付。",
+      "content_hash": "bbbc4002a378445c46e8c420328cc5195fa966738412db6f284bab5775949f16",
+      "src": "docs/marketing/M-08.md"
+    },
+    {
+      "id": "M-09",
+      "title": "配置支付确认页账号提示",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "按业务线控制支付成功后是否展示脱敏付费账号和当地 App 支持的登录方式。",
+      "content_hash": "3cce58fa61759c174ee8d002064d146575a18e4c9b914f2a9a9a5402f179340c",
+      "src": "docs/marketing/M-09.md"
+    },
+    {
+      "id": "M-10",
+      "title": "维护拉新关系与奖励结果",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "通过被推荐人用户 ID 建立好友推荐关系，并按首课、首购和社媒推荐结果自动判定与发放权益。",
+      "content_hash": "158a201cc5c6263f151e0703e363ac2a8bac41b1698fff7f5bb5948cfe4f5619",
+      "src": "docs/marketing/M-10.md"
+    },
+    {
+      "id": "M-11",
+      "title": "登记与审核社媒推荐",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "由 CC 代用户登记社媒内容，社媒运营审核并按审核和官方选中结果自动发放拉新权益。",
+      "content_hash": "bca8bfa4fa9a336f4db8a7ab51546b57e61103f6bcf9350570afe55581b5b10b",
+      "src": "docs/marketing/M-11.md"
+    },
+    {
+      "id": "M-12",
+      "title": "确认转账到账与调整支付方案",
+      "module": "营销中心",
+      "updated": "2026-12-23",
+      "summary": "在支付链接或订单中核对线下转账、确认到账，并在系统允许的状态下变更套餐或优惠。",
+      "content_hash": "960f7381e6710307f281f34d5ba26e5a59e01e1599757872036ce5571470b21d",
+      "src": "docs/marketing/M-12.md"
+    },
+    {
+      "id": "O-01",
+      "title": "查询订单、核对支付与导出",
+      "module": "用户与订单",
+      "updated": "2026-12-23",
+      "summary": "在订单中心统一查询 App 事件、App 待支付和 Web 订单，核对状态、支付与商品并导出。",
+      "content_hash": "e66ab1596873f7aa508a697c51cc6833ac2b8721bbef151c4d5de6d090732269",
+      "src": "docs/user/O-01.md"
+    },
+    {
+      "id": "O-02",
+      "title": "使用支付监控定位支付异常",
+      "module": "用户与订单",
+      "updated": "2026-12-23",
+      "summary": "通过运行概览、厂商对比、失败订单和用户跟进四个视图定位支付失败并查看未付用户。",
+      "content_hash": "e63d77468d8aaa0cc868df2a84fc21ff7b147bc7853f0a9d728d5cc576e95649",
+      "src": "docs/user/O-02.md"
+    },
+    {
+      "id": "S-00",
+      "title": "使用销售中心与快捷工作队列",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "在销售中心查看今日工作进度，管理公海、我的跟进、已付费和通话记录，并使用快捷筛选与更多操作。",
+      "content_hash": "8d06e0157cd98c4be1270f6f31856ed684e796cc9ecd88ead2bdab2a15a190d3",
+      "src": "docs/sales/S-00.md"
+    },
+    {
+      "id": "S-01",
+      "title": "如何领取一条新线索",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "从销售中心「公海」页签领取待跟进线索。",
+      "content_hash": "9e00e602a5bb2adf87173109c16acc4718fab2778b0d3717f1593b0c02c5eed1",
+      "src": "docs/sales/S-01.md"
+    },
+    {
+      "id": "S-02",
+      "title": "如何外呼并留下通话小结",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "在销售中心点击「拨号」发起外呼，挂断后补全通话小结并保存；首次使用需完成电话条设置。",
+      "content_hash": "22ef0a94bf800efa5bd24dd9de2e4e90899eb280f25ab299c3e8d4007427b768",
+      "src": "docs/sales/S-02.md"
+    },
+    {
+      "id": "S-03",
+      "title": "更新跟进并推动下一步动作",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "在“我的跟进”中从快捷筛选进入线索，记录反馈、判断和下一步时间，并处理自动跟进提醒。",
+      "content_hash": "2c466d16eabeed79940614c6c5d764a07563c07d8d732d6db8d8314780a5f802",
+      "src": "docs/sales/S-03.md"
+    },
+    {
+      "id": "S-04",
+      "title": "如何转分配或退回公海",
+      "module": "销售管理",
+      "updated": "2026-11-10",
+      "summary": "销售组长可在「我的跟进」通过「更多 → 重新分配线索」交接线索；退回公海需填写原因。",
+      "content_hash": "496b98af48b11b61c48540c136dc2ec10132f078b651490854953e4024944b93",
+      "src": "docs/sales/S-04.md"
+    },
+    {
+      "id": "S-05",
+      "title": "如何查看通话记录与录音",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "在销售中心「通话记录」页签按客户或通话结果回看外呼记录，可播放录音、下载文字稿。",
+      "content_hash": "9a35a1be08244ed36b7479c8b282a611a848f44a9a36b8ce485224e05f6ff645",
+      "src": "docs/sales/S-05.md"
+    },
+    {
+      "id": "S-06",
+      "title": "查看团队监控与首次承接产出",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "按业务线、首同 CC 和日期查看首次承接、首次外呼、首次接通及每位 CC 的产出。",
+      "content_hash": "77aff808ccefbcac3691a0173f620d43fab4b21cf682ca8ef5c2ddc4e425debc",
+      "src": "docs/sales/S-06.md"
+    },
+    {
+      "id": "S-07",
+      "title": "查看 CC 活跃度与风险分层",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "按业务线、销售团队和统计周期查看近期销售活跃率、销售一致性与高风险 CC 占比。",
+      "content_hash": "bdbacd8685c996a2167c6fcc3850ad27a1559f39721c5062a89322a0d1ad12fa",
+      "src": "docs/sales/S-07.md"
+    },
+    {
+      "id": "S-08",
+      "title": "配置月度 GMV 目标与休假",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "按业务线和月份维护业务线 GMV 目标、CC 月度目标及员工休假日期，并即时影响新线索分配资格。",
+      "content_hash": "97674e9dc5288fc344a785736fb156f06e22ab4624226d4fd24613e5b141dd79",
+      "src": "docs/sales/S-08.md"
+    },
+    {
+      "id": "S-09",
+      "title": "创建与处理 Lark 咨询会议",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "为已预约用户创建、查看、改期、删除和同步 Lark 咨询会议，并通过会议结果与 H5 确认出勤和咨询状态。",
+      "content_hash": "1f00a88cadab13cb2bbcbae6253b6ea119457abeb378577c009c2921a2c9a0cf",
+      "src": "docs/sales/S-09.md"
+    },
+    {
+      "id": "S-10",
+      "title": "查看本人及他人的预约日历",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "从销售中心打开只读预约日历，按本人、销售组或自选成员查看有效预约、出勤和休假状态。",
+      "content_hash": "fd4fca8adf3a8710d047de2e1eeca8b247e5dac6d953ef32c6a1125395a1ecde",
+      "src": "docs/sales/S-10.md"
+    },
+    {
+      "id": "S-11",
+      "title": "处理预约承接分配与人工改派",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "在预约承接分配中查看任务、人工分配、人工改派、重新匹配、配置承接规则并导出记录。",
+      "content_hash": "e181c259834da976f953cbdfb2ecab1d6920e37d528dd51b2c4e2385763b6a18",
+      "src": "docs/sales/S-11.md"
+    },
+    {
+      "id": "S-12",
+      "title": "配置 Facebook 表单来源",
+      "module": "销售管理",
+      "updated": "2026-12-23",
+      "summary": "按业务线和渠道维护 Facebook Lead Form 的表单配置，使自动注册用户能够区分来源表单。",
+      "content_hash": "df0b1bb6c2f6f11610f241ced09a18e2e98d5a2a57e455a76c5197078decae95",
+      "src": "docs/sales/S-12.md"
+    },
+    {
+      "id": "U-00",
+      "title": "用户与订单管理总览",
+      "module": "用户与订单",
+      "updated": "2026-12-23",
+      "summary": "用户中心、订单中心和支付监控的入口与常用任务索引。",
+      "content_hash": "4c262fc14da039fa77e6f595ca43e7d7f646a3e97853844a13e422cf60354c9d",
+      "src": "docs/user/U-00.md"
+    },
+    {
+      "id": "U-01",
+      "title": "查找用户、领取线索与处理用户问题",
+      "module": "用户与订单",
+      "updated": "2026-12-23",
+      "summary": "在用户中心按用户、来源、投放和状态查找用户，查看资料与学习信息，并处理线索领取、会员和拉新关系。",
+      "content_hash": "eaf4f725d04631e40c10dda3705b9dfec8b2a10b2f3734cb1cfbf94a059dcd3c",
+      "src": "docs/user/U-01.md"
+    },
+    {
+      "id": "U-02",
+      "title": "在用户详情查看咨询会议并重新同步",
+      "module": "用户与订单",
+      "updated": "2026-12-23",
+      "summary": "在用户详情查看咨询会议、系统与有效出勤、妙计及最近同步状态，并按权限重新同步。",
+      "content_hash": "d7d1db9122b25ff0e46d0dd2343ff8c7ff52bd29eaa1bc02def2cacc93783b69",
+      "src": "docs/user/U-02.md"
+    }
+  ],
+  "en": [
+    {
+      "id": "A-01",
+      "title": "Configure Organization, Roles and Permissions",
+      "module": "System Admin",
+      "updated": "2026-12-23",
+      "summary": "Maintain organization, members, roles, RBAC module permissions and audit logs in System Configuration, and distinguish feature access from data scope.",
+      "content_hash": "f8cb7896698e19cb854e72d6c8ab10f84774f8aea18ffd096d482762b662eab7",
+      "src": "docs/en/system/A-01.md"
+    },
+    {
+      "id": "A-02",
+      "title": "Configure Lead Assignment, Recycling and Freezing",
+      "module": "System Admin",
+      "updated": "2026-12-23",
+      "summary": "Maintain channel routing, sales weights, first-call reassignment, unpaid recycling and freezing rules by business line.",
+      "content_hash": "cbd1ae5cc833cb35d46914c5ca3c34ad18a22886b704aa5d5a5b24e5d267dc22",
+      "src": "docs/en/system/A-02.md"
+    },
+    {
+      "id": "A-03",
+      "title": "Understand Permissions, Data Scope and Sensitive Actions",
+      "module": "System Admin",
+      "updated": "2026-12-23",
+      "summary": "Distinguish feature, business-line, organization and object permissions, and explain why menus, data and buttons are visible.",
+      "content_hash": "24886d66298e72065b10d2f19d0965eb3ee0b52d8332e45a04a406779542d5f0",
+      "src": "docs/en/system/A-03.md"
+    },
+    {
+      "id": "A-04",
+      "title": "Prepare Calling and Troubleshoot Routes or Agents",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Confirm agent binding, business line, number pool and network before calling, then troubleshoot by symptom.",
+      "content_hash": "e05b1001ef3edd1f66d15299efcf3fb3232516123713f32b465e30d291668e4c",
+      "src": "docs/en/system/A-04.md"
+    },
+    {
+      "id": "A-05",
+      "title": "Querying the System Configuration Audit Log",
+      "module": "System Admin",
+      "updated": "2026-12-23",
+      "summary": "In the System Configuration → Audit Log tab, trace who changed which configuration and when by module, operator, and time range.",
+      "content_hash": "14773e27ea63729470f7974290eed9d59a57c2cf00e3dad8f0ba111128c908f6",
+      "src": "docs/en/system/A-05.md"
+    },
+    {
+      "id": "A-06",
+      "title": "Manage Member Accounts, Organizations and Roles",
+      "module": "System Admin",
+      "updated": "2026-12-23",
+      "summary": "Add or edit members, assign roles, business lines, primary organizations and positions, and maintain status and calling binding.",
+      "content_hash": "fe283a528cea7de2dcb84e37e98db90a63703274d2c005a7c4974e51e5940ff3",
+      "src": "docs/en/system/A-06.md"
+    },
+    {
+      "id": "A-07",
+      "title": "Manage the Calling Number Pool and Connection Rate",
+      "module": "System Admin",
+      "updated": "2026-12-23",
+      "summary": "Maintain outbound numbers by provider, route, business line and status, and review their connection rate for the last 7 days.",
+      "content_hash": "51768860151160e9c87af395d680bde5eebcc8f70eda4199e83c04c935b4eb2c",
+      "src": "docs/en/system/A-07.md"
+    },
+    {
+      "id": "A-08",
+      "title": "Manage Advanced Organization Operations",
+      "module": "System Admin",
+      "updated": "2026-12-23",
+      "summary": "Add, edit, move, enable or disable organizations and bulk-transfer members after previewing affected members, leads and rules.",
+      "content_hash": "16c9b65b949a6488ab2e64d1f26216893da83de13329ff19e656fe15ff772b40",
+      "src": "docs/en/system/A-08.md"
+    },
+    {
+      "id": "D-01",
+      "title": "Review the Dashboard and Conversion Details",
+      "module": "Dashboard",
+      "updated": "2026-12-23",
+      "summary": "Review the six-stage funnel, follow-up conversion, payment outcome and drill-down details by business line, current CC and registration date.",
+      "content_hash": "124c0840ce9af74e50da494ab0f383ddc7c29ce61f46e8a49f7ee4d4284ba917",
+      "src": "docs/en/dashboard/D-01.md"
+    },
+    {
+      "id": "G-00",
+      "title": "Getting Started: Sign In, Roles and Common Tasks",
+      "module": "Getting Started",
+      "updated": "2026-12-23",
+      "summary": "Sign in to CRM, confirm your role and business-line scope, and find the guide for your task.",
+      "content_hash": "9ec043b65b85c7dc4fd58b53d4528d5e363418974287cc490cf548cd16751d94",
+      "src": "docs/en/start/G-00.md"
+    },
+    {
+      "id": "M-00",
+      "title": "Marketing Center Configuration Overview",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Marketing Center covers attribution, sales setup, payment entries and referral rewards; use its pages in the order that matches your goal.",
+      "content_hash": "ddaaf5d4e169ce0b18a784b3363642f181f6a5eb7f0f3e70469b1f56e6ca34fd",
+      "src": "docs/en/marketing/M-00.md"
+    },
+    {
+      "id": "M-01",
+      "title": "Add and Maintain Channels",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Maintain channel types for business lines first, then create specific Sales, KOL, Meta, Google and other channels; channel codes are system-generated.",
+      "content_hash": "b37b0ec3c18abcc745a4285b93b72b5536e4e7f017aedbebf7d8bad3d959e9af",
+      "src": "docs/en/marketing/M-01.md"
+    },
+    {
+      "id": "M-02",
+      "title": "Query Sellable SKUs",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "SKUs are maintained centrally by the product system; the Marketing Center is only used to query and select existing products.",
+      "content_hash": "17b179f5b72d608f9cbf3864ea38548e5bf64caf11c9034c1f0b68b5fc24cf3c",
+      "src": "docs/en/marketing/M-02.md"
+    },
+    {
+      "id": "M-03",
+      "title": "Configure Channel SKU Associations and Price Rules",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Each channel maintains one set of association rules; view selling rules and payable amounts for each SKU in one row, with discount or instant-reduction options.",
+      "content_hash": "8beab6dcacf5ef17c2f8f22754f3456f6c939c639365f35bbd03067801e3ddbe",
+      "src": "docs/en/marketing/M-03.md"
+    },
+    {
+      "id": "M-04",
+      "title": "Create Landing Pages and Get Campaign Links",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Choose the page type first: acquisition landing pages link only to a channel; payment landing pages additionally link to SKUs, with an optional promo.",
+      "content_hash": "24bdc196fc1f7002eeffe104906615413438b02ce4e84de6c9f9f537ec61e918",
+      "src": "docs/en/marketing/M-04.md"
+    },
+    {
+      "id": "M-05",
+      "title": "Configure Landing Page Skins",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Configure landing page skins per business line; only after submission are they published and a template ID generated for selection in Landing Page Management.",
+      "content_hash": "e2f7dd711f5376f83c6fb3485b04656365322a4c26c067f9e2fe1173963e64d1",
+      "src": "docs/en/marketing/M-05.md"
+    },
+    {
+      "id": "M-06",
+      "title": "Create and Manage Short Links",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Turn landing-page or campaign URLs into branded short links and manage them by business line, creator and validity.",
+      "content_hash": "f48d0f2cdea96c31ac6bbe055323abd1a6c5bcc2737db16b987b3a05fbe4e3c9",
+      "src": "docs/en/marketing/M-06.md"
+    },
+    {
+      "id": "M-07",
+      "title": "Create a Personal Payment Link",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Create a payment link for a specific user, guide payment for the intended plan and track its status.",
+      "content_hash": "236668250d41d8fb6875bfb116ebfa07e4e53a6d42afdc5f84e641ff48015dc6",
+      "src": "docs/en/marketing/M-07.md"
+    },
+    {
+      "id": "M-08",
+      "title": "Create and Manage General Payment Links",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Create a general QR-code link for exhibitions or campaigns so users can log in and enter payment.",
+      "content_hash": "074f4115ccd8305c91e4eea18795bf1f8e6a4a8fd6b278110428f3e4f704c5a3",
+      "src": "docs/en/marketing/M-08.md"
+    },
+    {
+      "id": "M-09",
+      "title": "Configure Account Hints on the Payment Confirmation Page",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Control, by business line, whether a successful-payment page shows a masked paid account and supported app login methods.",
+      "content_hash": "e499eed6c47ada705128e0798e16ce72ad720b7d5df68a7a14001d779d5828e8",
+      "src": "docs/en/marketing/M-09.md"
+    },
+    {
+      "id": "M-10",
+      "title": "Maintain Referral Relationships and Reward Results",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Bind a friend referral by referred-user ID and automatically determine and issue benefits from first-lesson, purchase and social-content events.",
+      "content_hash": "c0cfd9075feb05a1d31ba15e3a23779ec98a5f277e2387953f74f380d3052c6f",
+      "src": "docs/en/marketing/M-10.md"
+    },
+    {
+      "id": "M-11",
+      "title": "Register and Review Social Recommendations",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "CCs register a user's social content, social operations review it and eligible referral benefits are issued automatically.",
+      "content_hash": "b62f04886a3a892085341df3e534e8b05bcd946b6c450143b9290a16b1736d4d",
+      "src": "docs/en/marketing/M-11.md"
+    },
+    {
+      "id": "M-12",
+      "title": "Confirm Offline Transfers and Adjust Payment Offers",
+      "module": "Marketing",
+      "updated": "2026-12-23",
+      "summary": "Verify offline transfers and confirm receipt in payment links or orders, then change plan or promotion only in an allowed state.",
+      "content_hash": "804a805be25c97a8c5cb80af8e9ccaaa64f423b6bb4cf8732200498faaee3b53",
+      "src": "docs/en/marketing/M-12.md"
+    },
+    {
+      "id": "O-01",
+      "title": "Search Orders, Verify Payments and Export",
+      "module": "Users & Orders",
+      "updated": "2026-12-23",
+      "summary": "Search unified App-event, App-pending and Web orders in Order Center, verify status, payment and product, and export.",
+      "content_hash": "d5ea78f7dd81f723ef86343a79883a2a8fa83405b5c91068552aab513f51fdb7",
+      "src": "docs/en/user/O-01.md"
+    },
+    {
+      "id": "O-02",
+      "title": "Use Payment Monitoring to Locate Payment Issues",
+      "module": "Users & Orders",
+      "updated": "2026-12-23",
+      "summary": "Locate failed payments and inspect unpaid users through Overview, Provider Comparison, Failed Orders and User Follow-up.",
+      "content_hash": "4e10b8777699d311d95a8cf3d5bcbe1b65de2f3c90030f9ff781c6761f61e7dd",
+      "src": "docs/en/user/O-02.md"
+    },
+    {
+      "id": "S-00",
+      "title": "Use Sales Center and the Quick Work Queue",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Review today's progress and manage leads in Lead Pool, My Follow-ups, Paid and Call Records using quick filters and row actions.",
+      "content_hash": "f32c20cf408729c428811399c39a7b14b027061c79eb732b272b5f46e48e5b33",
+      "src": "docs/en/sales/S-00.md"
+    },
+    {
+      "id": "S-01",
+      "title": "How to Claim a New Lead",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Claim a lead pending follow-up from the Lead Pool tab in the Sales Center.",
+      "content_hash": "9580a408d2a231b07e6a3fe44dcaeabe1c8c18a8193549e95aba0f7b97f96604",
+      "src": "docs/en/sales/S-01.md"
+    },
+    {
+      "id": "S-02",
+      "title": "How to Make an Outbound Call and Log a Call Summary",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Click Dial in the Sales Center to start an outbound call, then complete and save the call summary after hanging up; first-time users must finish phone bar setup.",
+      "content_hash": "b68f36063f476ff49be455f9c48c5801d0e5160a5dba3f67a3c6c98e4a05037c",
+      "src": "docs/en/sales/S-02.md"
+    },
+    {
+      "id": "S-03",
+      "title": "Update Follow-up and Advance the Next Action",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Enter follow-up from My Follow-ups with a quick filter, record feedback and next action, and handle automatic reminders.",
+      "content_hash": "fd34388f07f597609e783c31b2839a27f6376f85eab96333a8ba08d25e4e4c61",
+      "src": "docs/en/sales/S-03.md"
+    },
+    {
+      "id": "S-04",
+      "title": "How to Reassign a Lead or Return It to the Lead Pool",
+      "module": "Sales",
+      "updated": "2026-11-10",
+      "summary": "Sales leads can hand over leads via More → Reassign lead in My Follow-ups; returning a lead to the Lead Pool requires a reason.",
+      "content_hash": "24979c4c89fcaccda038f34fa83190f697848b72b4979c6e5cc84802039cc4a1",
+      "src": "docs/en/sales/S-04.md"
+    },
+    {
+      "id": "S-05",
+      "title": "How to View Call Records and Recordings",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Review outbound call records by customer or call outcome in the Call Records tab of the Sales Center, with playback of recordings and transcript download.",
+      "content_hash": "1bc44051526240d2b96fa547626d46d397da034efc37e03f8a2f577056b02f5a",
+      "src": "docs/en/sales/S-05.md"
+    },
+    {
+      "id": "S-06",
+      "title": "Review Team Monitoring and First-Contact Output",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Review first-contact acceptance, first outbound, first connection and per-CC output by business line, first-contact CC and date.",
+      "content_hash": "6792d3eed22d3e84e078b3ab6c6ce49821882af353aa57d32a9d9f578d5d507b",
+      "src": "docs/en/sales/S-06.md"
+    },
+    {
+      "id": "S-07",
+      "title": "Review CC Activity and Risk Levels",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Review recent sales activity, consistency and high-risk CC share by business line, team and reporting period.",
+      "content_hash": "93aa4c0ea294e53ef606fa4f476d79d7357ed8c9c102c73f58e63d9e21d51b7f",
+      "src": "docs/en/sales/S-07.md"
+    },
+    {
+      "id": "S-08",
+      "title": "Configure Monthly GMV Targets and Leave",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Maintain business-line and CC monthly GMV targets and leave dates, with immediate impact on new lead-assignment eligibility.",
+      "content_hash": "f5bd8754aa7ce9ba47cfb7d576747ab1f3732f9d36776951a617c28853ddcb48",
+      "src": "docs/en/sales/S-08.md"
+    },
+    {
+      "id": "S-09",
+      "title": "Create and Handle Lark Consultation Meetings",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Create, view, reschedule, delete and sync Lark consultation meetings, then confirm attendance and consultation status through meeting results and H5.",
+      "content_hash": "9bbf685ab2986cad60433aa41a591218e748503c3367f68e5f79b7eabdf32bc2",
+      "src": "docs/en/sales/S-09.md"
+    },
+    {
+      "id": "S-10",
+      "title": "View Your Own and Others' Appointment Calendar",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Open the read-only calendar from Sales Center and review valid appointments, attendance and leave by self, team or selected members.",
+      "content_hash": "2b028ad0d3e171a96ffa2e9eed2715e0fcaba56828cf34c6b6b2e4ce7e9d58da",
+      "src": "docs/en/sales/S-10.md"
+    },
+    {
+      "id": "S-11",
+      "title": "Handle Appointment Handoff Allocation and Manual Reassignment",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Review tasks, assign, reassign, rematch, configure handoff rules and export records in Appointment Handoff Allocation.",
+      "content_hash": "ef990e86a75e9a1985db29da50d28858075a965274469d3a46606e5b5acc4e03",
+      "src": "docs/en/sales/S-11.md"
+    },
+    {
+      "id": "S-12",
+      "title": "Configure Facebook Form Sources",
+      "module": "Sales",
+      "updated": "2026-12-23",
+      "summary": "Maintain Facebook Lead Form configuration by business line and channel so newly registered users retain form-level source detail.",
+      "content_hash": "a1c41a7fa193dc02410c2bdaf557644a8c0a0c9f029f9cbc599b52abb053164a",
+      "src": "docs/en/sales/S-12.md"
+    },
+    {
+      "id": "U-00",
+      "title": "Users and Orders Overview",
+      "module": "Users & Orders",
+      "updated": "2026-12-23",
+      "summary": "Entry points and common tasks for User Center, Order Center and Payment Monitoring.",
+      "content_hash": "0009a9fba3f7a672d6f256b41b7e17b14d52011a95b811efaa2d331478c72e02",
+      "src": "docs/en/user/U-00.md"
+    },
+    {
+      "id": "U-01",
+      "title": "Find Users, Claim Leads and Resolve User Issues",
+      "module": "Users & Orders",
+      "updated": "2026-12-23",
+      "summary": "Search User Center by user, source, advertising and status; review profile and learning data; handle claim, membership and referral actions.",
+      "content_hash": "857924d817bbc131c79c6bd1549137c452daa8c192ccbab0e3109ec4cb40cc77",
+      "src": "docs/en/user/U-01.md"
+    },
+    {
+      "id": "U-02",
+      "title": "View Consultation Meetings in User Details and Re-sync",
+      "module": "Users & Orders",
+      "updated": "2026-12-23",
+      "summary": "Review meetings, system/effective attendance, Mihui and sync time in User Details and re-sync when authorized.",
+      "content_hash": "5d9d659f00468045b317e311df10ca4de362478c41997375f67e38cbda5ccba6",
+      "src": "docs/en/user/U-02.md"
+    }
+  ]
+}
