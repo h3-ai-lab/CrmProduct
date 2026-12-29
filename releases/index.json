@@ -1,6 +1,28 @@
 {
-  "current": "2.1.0",
+  "current": "2.2.0",
   "releases": [
+    {
+      "version": "2.2.0",
+      "label": "Landing Page 离场挽留弹窗",
+      "summary": "在 M-04 查看手机端退出选套餐页时的召回弹窗配置、草稿预览和排查步骤。SKU 提醒优先，下载 App 与韩国站 Kakao 加好友按设置择一展示。",
+      "released_at": "2026-12-29",
+      "changed_pages": [
+        "M-00",
+        "M-04",
+        "M-07",
+        "M-08"
+      ],
+      "prd_urls": [
+        "https://qjphu5vphyf4.jp.larksuite.com/wiki/OGMbwFSSHi5Vm1kRWGTjIUwuprd"
+      ],
+      "requirements": [
+        "LP-RETENTION-001"
+      ],
+      "change_notes": [
+        "营销中心（M-04）补充离场挽留的配置截图、提醒 SKU、展示优先级、会员限制和关闭后 7 天内不再展示的规则。",
+        "营销中心（M-00、M-07、M-08）增加配置指引，标明专属与通用支付链接不触发召回弹窗。"
+      ]
+    },
     {
       "version": "2.1.0",
       "label": "权限矩阵全量补齐",
